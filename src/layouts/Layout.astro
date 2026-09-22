@@ -2,173 +2,153 @@
 export interface Props {
 	title?: string;
 	description?: string;
-	keywords?: string;
 	author?: string;
 	ogImage?: string;
+	ogImageAlt?: string;
 	ogType?: string;
 	twitterHandle?: string;
 	canonicalURL?: string;
 	noindex?: boolean;
+	lang?: string;
 	structuredData?: object;
 }
 
 const {
-	title = "André Carlos Junior Portfolio - ACJR Hub",
-	description = "André Carlos Junior's Hub is a portfolio website showcasing front-end development projects, web applications, and software engineering work. Explore modern web development solutions.",
-	keywords = "André Carlos Junior, ACJR, portfolio, front-end developer, web developer, devtools, software engineer, React, JavaScript, TypeScript, web development",
+	title = "André Carlos Junior — Frontend Engineer",
+	description =
+		"Portfolio of André Carlos Junior: focused digital interfaces, product systems, and experiments with technology.",
 	author = "André Carlos Junior",
-	ogImage = "/og-image.jpg",
+	ogImage = "/og-image.svg",
+	ogImageAlt = "ACJR — André Carlos Junior, frontend engineer",
 	ogType = "website",
-	twitterHandle = "@acjr",
-	canonicalURL = Astro.url.toString(),
+	twitterHandle,
+	canonicalURL: providedCanonicalURL,
 	noindex = false,
-	structuredData = {
-		"@context": "https://schema.org",
-		"@type": "Person",
-		name: "André Carlos Junior",
-		jobTitle: "Front-End Software Engineer",
-		url: Astro.url.toString(),
-		sameAs: [
-			"https://github.com/andrecrjr",
-			"https://linkedin.com/in/andrecrjr",
-		],
-		knowsAbout: [
-			"JavaScript",
-			"TypeScript",
-			"React",
-			"Front-end Development",
-			"Web Development",
-			"UI/UX Design",
-		],
-		description: description,
-	},
+	lang = "en",
+	structuredData,
 } = Astro.props;
 
-// Generate page title with site name
-const pageTitle = title.includes("ACJR Hub") ? title : `${title} | ACJR Hub`;
+const siteURL = Astro.site ?? Astro.url;
+const canonicalURL =
+	providedCanonicalURL ?? new URL(Astro.url.pathname, siteURL).toString();
+const imageURL = new URL(ogImage, siteURL).toString();
+const pageTitle = title.includes("ACJR") ? title : `${title} | ACJR`;
+const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="dark" />
 
-		<!-- Primary Meta Tags -->
 		<title>{pageTitle}</title>
-		<meta name="title" content={pageTitle} />
 		<meta name="description" content={description} />
-		<meta name="keywords" content={keywords} />
 		<meta name="author" content={author} />
 		<meta name="generator" content={Astro.generator} />
-
-		<!-- Canonical URL -->
 		<link rel="canonical" href={canonicalURL} />
 
-		<!-- Essential Icons -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="theme-color" content="#0b0c0b" />
 
-		<!-- Theme Color -->
-		<meta name="theme-color" content="#11110f" />
+		<meta
+			name="robots"
+			content={
+				noindex
+					? "noindex, nofollow"
+					: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+			}
+		/>
 
-		<!-- Robots -->
-		{
-			noindex ? (
-				<meta name="robots" content="noindex, nofollow" />
-			) : (
-				<meta
-					name="robots"
-					content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-				/>
-			)
-		}
-
-		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content={ogType} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
-		<meta
-			property="og:image"
-			content={new URL(ogImage, Astro.url).toString()}
-		/>
-		<meta
-			property="og:image:alt"
-			content={`${title} - Portfolio preview`}
-		/>
-		<meta property="og:site_name" content="ACJR Hub" />
+		<meta property="og:image" content={imageURL} />
+		<meta property="og:image:alt" content={ogImageAlt} />
+		<meta property="og:locale" content={openGraphLocale} />
+		<meta property="og:site_name" content="ACJR" />
 
-		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
-		<meta
-			name="twitter:image"
-			content={new URL(ogImage, Astro.url).toString()}
-		/>
-		{
-			twitterHandle && (
-				<meta name="twitter:creator" content={twitterHandle} />
-			)
-		}
+		<meta name="twitter:image" content={imageURL} />
+		{twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
 
-		<!-- Structured Data -->
-		<script
-			type="application/ld+json"
-			set:html={JSON.stringify(structuredData)}
-		/>
+		{structuredData && (
+			<script
+				type="application/ld+json"
+				set:html={JSON.stringify(structuredData)}
+			/>
+		)}
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<slot />
 	</body>
 </html>
 
 <style>
-	html {
+	:root {
 		font-family:
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			"Segoe UI",
-			Roboto,
-			Oxygen,
-			Ubuntu,
-			Cantarell,
+			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
 			sans-serif;
+		color-scheme: dark;
+		background: #0b0c0b;
+	}
+
+	html {
+		min-width: 320px;
 		scroll-behavior: smooth;
 	}
 
-	html,
 	body {
+		min-width: 320px;
+		min-height: 100vh;
 		margin: 0;
-		padding: 0;
-		width: 100%;
-		min-height: 100%;
-		background-color: #ffffff;
-		color: #333333;
-		line-height: 1.6;
+		background: #0b0c0b;
+		color: #f2f1eb;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
 	}
 
-	/* Focus styles for accessibility */
-	*:focus {
-		outline: 2px solid #2563eb;
-		outline-offset: 2px;
+	::selection {
+		background: #9fe0bd;
+		color: #0b0c0b;
 	}
 
-	/* Reduced motion preferences */
+	:global(a) {
+		color: inherit;
+	}
+
+	:global(:focus-visible) {
+		outline: 2px solid #9fe0bd;
+		outline-offset: 4px;
+	}
+
+	.skip-link {
+		position: fixed;
+		top: 1rem;
+		left: 1rem;
+		z-index: 10;
+		transform: translateY(-200%);
+		border-radius: 999px;
+		background: #9fe0bd;
+		padding: 0.7rem 1rem;
+		color: #0b0c0b;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.skip-link:focus {
+		transform: translateY(0);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;
-		}
-
-		*,
-		*::before,
-		*::after {
-			animation-duration: 0.01ms !important;
-			animation-iteration-count: 1 !important;
-			transition-duration: 0.01ms !important;
 		}
 	}
 </style>

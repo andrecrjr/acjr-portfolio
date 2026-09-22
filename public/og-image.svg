@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0C0B"/>
+  <path d="M0 500C220 390 330 530 520 410C710 290 820 370 1200 120" stroke="#9FE0BD" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M0 535C220 425 330 565 520 445C710 325 820 405 1200 155" stroke="#E7B878" stroke-opacity=".28" stroke-width="1"/>
+  <rect x="76" y="76" width="76" height="76" rx="16" fill="#9FE0BD"/>
+  <text x="114" y="124" fill="#0B0C0B" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">AC</text>
+  <text x="76" y="300" fill="#F2F1EB" font-family="Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="-3">André Carlos Junior</text>
+  <text x="80" y="370" fill="#9FE0BD" font-family="Arial, sans-serif" font-size="30">Frontend engineer · Digital products · AI</text>
+  <text x="80" y="540" fill="#70786F" font-family="monospace" font-size="20">acjr.com</text>
+</svg>

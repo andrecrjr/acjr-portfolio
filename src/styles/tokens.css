@@ -1,157 +1,44 @@
-/* Design Tokens - CSS Custom Properties */
 :root {
-  /* Colors */
-  --color-primary: #141413;
-  --color-accent: #2f7d64;
-  --color-accent-strong: #e0573f;
-  --color-white: #ffffff;
-  --color-black: #000000;
-  
-  /* Color Variations */
-  --color-accent-light: #7fc1aa;
-  --color-accent-dark: #215845;
-  --color-primary-light: #242321;
-  --color-primary-dark: #0c0c0b;
-  
-  /* Semantic Colors */
-  --color-surface: #f8f5ef;
-  --color-surface-muted: #eee7dc;
-  --color-background: #11110f;
-  --color-text-primary: var(--color-white);
-  --color-text-secondary: rgba(255, 255, 255, 0.78);
-  --color-text-muted: rgba(255, 255, 255, 0.58);
-  --color-ink: #161615;
-  
-  /* Interactive States */
-  --color-hover-overlay: rgba(255, 255, 255, 0.1);
-  --color-active-overlay: rgba(255, 255, 255, 0.2);
-  --color-focus-ring: #7fc1aa;
-  
-  /* Typography */
-  --font-family-primary: 'Anonymous Pro', 'Courier New', monospace;
-  --font-family-fallback: 'Courier New', monospace;
-  
-  /* Font Weights */
-  --font-weight-normal: 400;
-  --font-weight-bold: 700;
-  
-  /* Font Sizes - Fluid Typography */
+  --color-background: #0b0c0b;
+  --color-surface: #111411;
+  --color-surface-raised: #171b17;
+  --color-text-primary: #f2f1eb;
+  --color-text-secondary: #a8ada4;
+  --color-text-muted: #70786f;
+  --color-accent: #9fe0bd;
+  --color-accent-strong: #e7b878;
+  --color-border: rgba(242, 241, 235, 0.14);
+  --color-border-strong: rgba(159, 224, 189, 0.5);
+  --color-danger: #ffb4a8;
+
+  --font-family-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-family-mono:
+    "Anonymous Pro", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.375rem;
-  --font-size-2xl: 1.75rem;
-  --font-size-3xl: 2.25rem;
-  --font-size-4xl: 3rem;
-  
-  /* Line Heights */
-  --line-height-tight: 1.1;
-  --line-height-normal: 1.4;
-  --line-height-relaxed: 1.6;
-  
-  /* Spacing Scale */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 0.75rem;
-  --space-lg: 1rem;
-  --space-xl: 1.5rem;
-  --space-2xl: 2rem;
-  --space-3xl: 2.5rem;
-  --space-4xl: 3rem;
-  --space-5xl: 4rem;
-  --space-6xl: 5rem;
-  
-  /* Responsive Spacing */
-  --space-section: clamp(2rem, 5vw, 4rem);
-  --space-container: clamp(1rem, 3vw, 3rem);
-  --space-card: clamp(1.5rem, 4vw, 3rem);
-  
-  /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
-  --radius-2xl: 8px;
-  --radius-full: 9999px;
-  
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
-  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
-  
-  /* Custom Shadows */
-  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.16);
-  --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.22);
-  --shadow-card-focus: 0 0 0 4px rgba(127, 193, 170, 0.2);
-  
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
-  
-  /* Transition Properties */
-  --transition-all: all var(--transition-normal);
-  --transition-transform: transform var(--transition-normal);
-  --transition-opacity: opacity var(--transition-fast);
-  --transition-colors: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
-  
-  /* Z-Index Scale */
-  --z-base: 0;
-  --z-dropdown: 10;
-  --z-sticky: 20;
-  --z-fixed: 30;
-  --z-modal: 40;
-  --z-popover: 50;
-  --z-tooltip: 60;
-  
-  /* Breakpoints (for reference in media queries) */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
-  
-  /* Grid & Layout */
-  --grid-gap: var(--space-xl);
-  --grid-gap-sm: var(--space-lg);
-  --grid-gap-lg: var(--space-2xl);
-  
-  --container-max-width: 1200px;
-  --card-min-width: 350px;
-  --card-max-width: 500px;
-  
-  /* Animation Curves */
-  --ease-in-out-cubic: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out-cubic: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-cubic: cubic-bezier(0.4, 0, 1, 1);
-  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(2rem, 4vw, 3.5rem);
+  --font-size-hero: clamp(3.5rem, 10vw, 8.5rem);
 
-/* Dark mode overrides (if needed in future) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Already optimized for dark theme */
-  }
-}
+  --space-xs: 0.35rem;
+  --space-sm: 0.65rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+  --space-4xl: 8rem;
+  --space-container: clamp(1.25rem, 4vw, 4rem);
 
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-  :root {
-    --color-text-secondary: var(--color-white);
-    --color-text-muted: rgba(255, 255, 255, 0.9);
-    --shadow-card: 0px 4px 8px rgba(0, 0, 0, 0.5);
-    --shadow-card-hover: 0px 8px 20px rgba(0, 0, 0, 0.6);
-  }
-}
-
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --transition-fast: 0ms;
-    --transition-normal: 0ms;
-    --transition-slow: 0ms;
-  }
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --radius-full: 999px;
+  --container-max-width: 1160px;
+  --transition-fast: 160ms ease;
+  --transition-normal: 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
