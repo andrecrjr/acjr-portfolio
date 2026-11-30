@@ -9,7 +9,7 @@
     "format:check": "oxfmt --check package.json astro.config.mjs src/env.d.ts src/lib .oxlintrc.json .oxfmtrc.json",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
-    "start": "node ./dist/server/entry.mjs",
+    "start": "HOST=0.0.0.0 PORT=4321 node ./dist/server/entry.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
