@@ -23,7 +23,7 @@
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: clamp(2rem, 4vw, 3.5rem);
-  --font-size-hero: clamp(3.5rem, 10vw, 8.5rem);
+  --font-size-hero: clamp(3.25rem, 8vw, 6.5rem);
 
   --space-xs: 0.35rem;
   --space-sm: 0.65rem;
@@ -31,8 +31,8 @@
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --space-2xl: 3rem;
-  --space-3xl: 5rem;
-  --space-4xl: 8rem;
+  --space-3xl: 4rem;
+  --space-4xl: 5.5rem;
   --space-container: clamp(1.25rem, 4vw, 4rem);
 
   --radius-sm: 0.5rem;

@@ -1,0 +1,20 @@
+---
+type DividerSide = "left" | "right" | "curve";
+
+export interface Props {
+  side?: DividerSide;
+  class?: string;
+}
+
+const { side = "right", class: className = "" } = Astro.props;
+---
+
+<svg
+  class:list={["manga-divider", `manga-divider--${side}`, className]}
+  viewBox="0 0 100 100"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={side === "curve" ? "M70 -5 Q62 50 74 105" : "M0 0 L100 100"}></path>
+</svg>

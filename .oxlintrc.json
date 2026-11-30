@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "astro": true,
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": ["dist/**", ".astro/**", "public/**"]
+}

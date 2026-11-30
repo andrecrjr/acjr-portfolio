@@ -1,0 +1,73 @@
+---
+export interface Props {
+  action?: string;
+  class?: string;
+}
+
+const { action = "mailto:andre@ac-jr.com", class: className = "" } = Astro.props;
+---
+
+<form
+  class:list={["grid gap-5", className]}
+  action={action}
+  method="post"
+  enctype="text/plain"
+>
+  <div class="grid gap-5 md:grid-cols-2">
+    <label class="grid gap-2">
+      <span class="field-label">Nome *</span>
+      <input class="field-control" type="text" name="name" autocomplete="name" required />
+    </label>
+    <label class="grid gap-2">
+      <span class="field-label">Email ou WhatsApp *</span>
+      <input
+        class="field-control"
+        type="text"
+        name="contact"
+        autocomplete="email"
+        required
+      />
+    </label>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <label class="grid gap-2">
+      <span class="field-label">Tipo de projeto *</span>
+      <select class="field-control" name="project" required>
+        <option value="">Selecione uma opção</option>
+        <option>Site institucional</option>
+        <option>Aplicação web</option>
+        <option>Produto digital</option>
+        <option>Design system</option>
+      </select>
+    </label>
+    <label class="grid gap-2">
+      <span class="field-label">Orçamento estimado *</span>
+      <select class="field-control" name="budget" required>
+        <option value="">Selecione uma opção</option>
+        <option>Até R$ 5 mil</option>
+        <option>R$ 5–15 mil</option>
+        <option>Acima de R$ 15 mil</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="grid gap-2">
+    <span class="field-label">Mensagem *</span>
+    <textarea
+      class="field-control min-h-32 resize-y"
+      name="message"
+      rows="4"
+      placeholder="Conte um pouco sobre sua ideia"
+      required
+    ></textarea>
+  </label>
+
+  <button
+    class="button-primary group inline-flex w-fit items-center gap-3 bg-ink px-5 py-3 font-mono text-[0.68rem] font-bold uppercase tracking-[0.1em] text-paper transition-colors hover:bg-accent focus-visible:bg-accent motion-reduce:transition-none"
+    type="submit"
+  >
+    Enviar mensagem
+    <span aria-hidden="true" class="text-base transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+  </button>
+</form>

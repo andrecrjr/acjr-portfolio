@@ -1,0 +1,46 @@
+---
+type PanelTone = "paper" | "surface" | "ink";
+type PanelShape = "straight" | "cut-left" | "cut-right" | "soft-curve";
+
+export interface Props {
+	class?: string;
+	label?: string;
+	index?: string;
+	tone?: PanelTone;
+	shape?: PanelShape;
+	halftone?: boolean;
+}
+
+const {
+	class: className = "",
+	label,
+	index,
+	tone = "paper",
+	shape = "straight",
+	halftone = false,
+} = Astro.props;
+const toneClass = {
+	ink: "border-paper/30 bg-ink text-paper",
+	paper: "bg-paper text-ink",
+	surface: "bg-surface text-ink",
+}[tone];
+const shapeClass = `panel-${shape}`;
+---
+
+<div
+	class:list={[
+		"relative min-w-0 overflow-hidden border-2 border-ink",
+		toneClass,
+		shapeClass,
+		halftone && "manga-halftone",
+		className,
+	]}
+>
+	{(label || index) && (
+		<div class="absolute left-5 top-5 z-10 flex gap-2 font-mono text-[0.65rem] font-bold uppercase tracking-[0.12em]">
+			{index && <span class="panel-meta__index">{index}</span>}
+			{label && <span class="panel-meta__label">{label}</span>}
+		</div>
+	)}
+	<slot />
+</div>

@@ -33,7 +33,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
-  min-height: 5.5rem;
+  min-height: 4.5rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -112,8 +112,8 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(13rem, 0.6fr);
-  gap: var(--space-3xl);
-  padding: clamp(6rem, 14vw, 11rem) 0 var(--space-4xl);
+  gap: clamp(2rem, 6vw, 4rem);
+  padding: clamp(4.5rem, 10vw, 7rem) 0 var(--space-4xl);
 }
 
 .eyebrow,
@@ -137,15 +137,6 @@
   text-transform: uppercase;
 }
 
-.status-indicator {
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 0 0 0.25rem rgba(159, 224, 189, 0.12);
-}
-
 .hero h1,
 .section-header h2,
 .about-content h2 {
@@ -167,16 +158,16 @@
 
 .hero-lede {
   max-width: 38rem;
-  margin: var(--space-xl) 0 0;
+  margin: var(--space-lg) 0 0;
   color: var(--color-text-secondary);
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
   line-height: 1.45;
 }
 
 .hero-actions {
   flex-wrap: wrap;
   gap: var(--space-md);
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-xl);
 }
 
 .button {
@@ -222,30 +213,39 @@
 .hero-aside {
   align-self: end;
   border-left: 1px solid var(--color-border);
-  padding: 0 0 var(--space-sm) var(--space-xl);
+  padding: 0 0 var(--space-sm) var(--space-lg);
 }
 
 .hero-aside-label {
-  margin: 0 0 var(--space-lg);
+  margin: 0 0 var(--space-sm);
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   text-transform: uppercase;
 }
 
-.hero-aside ul {
-  display: grid;
-  gap: var(--space-sm);
+.hero-aside-copy {
+  max-width: 14rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
-.hero-aside li::before {
-  margin-right: var(--space-sm);
+.hero-aside-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+  color: var(--color-accent);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-aside-link:hover {
   color: var(--color-accent-strong);
-  content: "—";
 }
 
 .work-section,
@@ -259,7 +259,7 @@
   align-items: end;
   justify-content: space-between;
   gap: var(--space-xl);
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
 }
 
 .section-header .eyebrow {
@@ -286,7 +286,7 @@
 
 .portfolio-card {
   display: flex;
-  min-height: 19rem;
+  min-height: 16.5rem;
   flex-direction: column;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -429,9 +429,9 @@
 
 .about-content > p {
   max-width: 40rem;
-  margin: var(--space-lg) 0 0;
+  margin: var(--space-md) 0 0;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-lg);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.55;
 }
 
@@ -439,7 +439,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
 }
 
 .about-stack span {
@@ -457,7 +457,7 @@
   justify-content: space-between;
   gap: var(--space-xl);
   border-top: 1px solid var(--color-border);
-  padding: var(--space-3xl) 0 var(--space-2xl);
+  padding: var(--space-2xl) 0 var(--space-xl);
 }
 
 .site-footer .eyebrow {
@@ -485,7 +485,7 @@
   .hero {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
-    padding: var(--space-4xl) 0;
+    padding: var(--space-3xl) 0 var(--space-4xl);
   }
 
   .hero-aside {
@@ -537,6 +537,41 @@
 
   .hero h1 {
     font-size: clamp(3rem, 15vw, 5rem);
+  }
+
+  .hero {
+    gap: var(--space-xl);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .hero-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-sm) var(--space-md);
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+    padding: var(--space-md) 0 0 var(--space-md);
+  }
+
+  .hero-aside-label {
+    grid-column: 1 / -1;
+  }
+
+  .hero-aside-copy {
+    font-size: 1.05rem;
+  }
+
+  .hero-aside-link {
+    margin-top: 0;
+  }
+
+  .about-section {
+    padding: var(--space-3xl) 0;
+  }
+
+  .work-section {
+    padding: var(--space-xl) 0 var(--space-3xl);
   }
 
   .section-header,

@@ -1,0 +1,40 @@
+---
+type PlaceholderVariant = "hero" | "about" | "footer";
+
+export interface Props {
+  caption?: string;
+  label?: string;
+  variant?: PlaceholderVariant;
+  tone?: "ink" | "paper";
+}
+
+const {
+  caption = "illustration placeholder / asset pending",
+  label = "Illustration placeholder",
+  variant = "hero",
+  tone = "paper",
+} = Astro.props;
+
+const assets = {
+  about: "/illustrations/character-about.svg",
+  footer: "/illustrations/character-footer.svg",
+  hero: "/illustrations/character-hero.svg",
+};
+---
+
+<div class="relative flex h-full min-h-[20rem] w-full items-end justify-center" role="img" aria-label={label}>
+  <img
+    class="h-full w-full object-contain object-bottom"
+    src={assets[variant]}
+    alt=""
+    width="800"
+    height="600"
+    loading="lazy"
+  />
+  <span class:list={[
+    "absolute bottom-4 left-4 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em]",
+    tone === "ink" ? "text-paper/60" : "text-ink/60",
+  ]}>
+    {caption}
+  </span>
+</div>
