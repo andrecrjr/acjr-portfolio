@@ -549,15 +549,6 @@
     margin: 0;
 }
 
-.project-meta a {
-    color: var(--red);
-}
-
-.project-meta a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-}
-
 .project-state {
     margin: 0;
     border-top: 1px solid var(--line);

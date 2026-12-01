@@ -70,7 +70,12 @@ function translateTag(tag: string, language: "en" | "pt") {
 
 <div class="portfolio-container">
 	<header class="site-header">
-		<a class="site-brand" href="/" aria-label="ACJR — home" data-site-brand>
+		<a
+			class="site-brand"
+			href="/"
+			aria-label="AC.JR. — home"
+			data-site-brand
+		>
 			<span>AC.JR.</span>
 		</a>
 
@@ -511,21 +516,6 @@ function translateTag(tag: string, language: "en" | "pt") {
 											</span>
 										</p>
 									)}
-									{href && (
-										<a
-											href={href}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											<span data-language="en">
-												VISIT
-											</span>
-											<span data-language="pt" hidden>
-												VISITAR
-											</span>
-											<ArrowIcon />
-										</a>
-									)}
 								</footer>
 							</article>
 						))}
@@ -680,7 +670,7 @@ function translateTag(tag: string, language: "en" | "pt") {
 		);
 		siteBrand?.setAttribute(
 			"aria-label",
-			language === "pt" ? "ACJR — página inicial" : "ACJR — home",
+			language === "pt" ? "AC.JR. — página inicial" : "AC.JR. — home",
 		);
 		socialNavigation?.setAttribute(
 			"aria-label",

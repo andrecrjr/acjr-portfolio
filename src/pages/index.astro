@@ -18,12 +18,12 @@ const siteURL = Astro.site ?? Astro.url;
 const seoConfig = {
 	title: "André Carlos Junior — The Frontend Architect",
 	description:
-		"Senior frontend engineer with 7+ years building high-traffic platforms, scalable React architecture, developer tools, and faster web experiences.",
+		"Senior frontend engineer in Rio de Janeiro with 7+ years building scalable React systems, high-traffic platforms, and developer tools.",
 	author: "André Carlos Junior",
 	lang: "en",
-	ogImage: "/og-image.svg",
-	ogImageAlt: "ACJR — André Carlos Junior, frontend architect",
-	twitterHandle: "@acjr",
+	ogImage: "/og-image.png",
+	ogImageAlt:
+		"Black-and-white manga portrait of André Carlos Junior beside The Frontend Architect title",
 	structuredData: {
 		"@context": "https://schema.org",
 		"@type": "ProfilePage",
@@ -35,7 +35,15 @@ const seoConfig = {
 			jobTitle: "Senior Front-End Engineer",
 			description:
 				"Senior frontend engineer with 7+ years in frontend architecture, performance engineering, and developer experience.",
+			image: new URL("/images/portrait-manga.png", siteURL).toString(),
 			url: siteURL.toString(),
+			knowsAbout: [
+				"Frontend architecture",
+				"Web performance",
+				"Developer experience",
+				"Micro Front-Ends",
+				"AI-assisted development",
+			],
 			sameAs: [
 				"https://github.com/andrecrjr",
 				"https://linkedin.com/in/andrecrjr",
