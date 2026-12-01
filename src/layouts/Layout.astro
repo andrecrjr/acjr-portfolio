@@ -15,8 +15,7 @@ export interface Props {
 
 const {
 	title = "André Carlos Junior — Frontend Engineer",
-	description =
-		"Portfolio of André Carlos Junior: focused digital interfaces, product systems, and experiments with technology.",
+	description = "Portfolio of André Carlos Junior: focused digital interfaces, product systems, and experiments with technology.",
 	author = "André Carlos Junior",
 	ogImage = "/og-image.svg",
 	ogImageAlt = "ACJR — André Carlos Junior, frontend engineer",
@@ -29,8 +28,7 @@ const {
 } = Astro.props;
 
 const siteURL = Astro.site ?? Astro.url;
-const canonicalURL =
-	providedCanonicalURL ?? new URL(Astro.url.pathname, siteURL).toString();
+const canonicalURL = providedCanonicalURL ?? new URL(Astro.url.pathname, siteURL).toString();
 const imageURL = new URL(ogImage, siteURL).toString();
 const pageTitle = title.includes("ACJR") ? title : `${title} | ACJR`;
 const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
@@ -41,7 +39,7 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="color-scheme" content="dark" />
+		<meta name="color-scheme" content="light" />
 
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
@@ -51,7 +49,7 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#0b0c0b" />
+		<meta name="theme-color" content="#eee9de" />
 
 		<meta
 			name="robots"
@@ -78,14 +76,16 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 		{twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
 
 		{structuredData && (
-			<script
-				type="application/ld+json"
-				set:html={JSON.stringify(structuredData)}
-			/>
+			<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		)}
 	</head>
 	<body>
-		<a class="skip-link" href="#main-content">Skip to content</a>
+		<a class="skip-link" href="#main-content">
+			<span data-language="en">Skip to content</span>
+			<span data-language="pt" hidden>
+				Pular para o conteúdo
+			</span>
+		</a>
 		<slot />
 	</body>
 </html>
@@ -93,30 +93,34 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 <style>
 	:root {
 		font-family:
-			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+			Inter,
+			ui-sans-serif,
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			"Segoe UI",
 			sans-serif;
-		color-scheme: dark;
-		background: #0b0c0b;
+		color-scheme: light;
+		background: #eee9de;
 	}
 
 	html {
 		min-width: 320px;
-		scroll-behavior: smooth;
 	}
 
 	body {
 		min-width: 320px;
 		min-height: 100vh;
 		margin: 0;
-		background: #0b0c0b;
-		color: #f2f1eb;
+		background: #eee9de;
+		color: #080808;
 		line-height: 1.5;
 		-webkit-font-smoothing: antialiased;
 	}
 
 	::selection {
-		background: #9fe0bd;
-		color: #0b0c0b;
+		background: #d9221d;
+		color: #eee9de;
 	}
 
 	:global(a) {
@@ -124,7 +128,7 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 	}
 
 	:global(:focus-visible) {
-		outline: 2px solid #9fe0bd;
+		outline: 2px solid #d9221d;
 		outline-offset: 4px;
 	}
 
@@ -134,21 +138,14 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 		left: 1rem;
 		z-index: 10;
 		transform: translateY(-200%);
-		border-radius: 999px;
-		background: #9fe0bd;
+		background: #d9221d;
 		padding: 0.7rem 1rem;
-		color: #0b0c0b;
+		color: #eee9de;
 		font-weight: 700;
 		text-decoration: none;
 	}
 
 	.skip-link:focus {
 		transform: translateY(0);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
-		}
 	}
 </style>

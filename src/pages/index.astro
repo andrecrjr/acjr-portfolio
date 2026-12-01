@@ -16,13 +16,13 @@ Astro.response.headers.set("Vary", "Accept-Encoding");
 
 const siteURL = Astro.site ?? Astro.url;
 const seoConfig = {
-	title: "André Carlos Junior — Frontend Engineer",
+	title: "André Carlos Junior — The Frontend Architect",
 	description:
-		"Portfolio of André Carlos Junior: focused digital interfaces, product systems, and experiments with technology.",
+		"Senior frontend engineer with 7+ years building high-traffic platforms, scalable React architecture, developer tools, and faster web experiences.",
 	author: "André Carlos Junior",
 	lang: "en",
 	ogImage: "/og-image.svg",
-	ogImageAlt: "ACJR — André Carlos Junior, frontend engineer",
+	ogImageAlt: "ACJR — André Carlos Junior, frontend architect",
 	twitterHandle: "@acjr",
 	structuredData: {
 		"@context": "https://schema.org",
@@ -32,9 +32,9 @@ const seoConfig = {
 			"@type": "Person",
 			"@id": `${siteURL.toString()}#andre-carlos-junior`,
 			name: "André Carlos Junior",
-			jobTitle: "Frontend Engineer",
+			jobTitle: "Senior Front-End Engineer",
 			description:
-				"Frontend engineer building clear digital products with React, TypeScript, Astro, and AI.",
+				"Senior frontend engineer with 7+ years in frontend architecture, performance engineering, and developer experience.",
 			url: siteURL.toString(),
 			sameAs: [
 				"https://github.com/andrecrjr",
@@ -46,5 +46,5 @@ const seoConfig = {
 ---
 
 <Layout {...seoConfig}>
-	<PortfolioCard pageSize={10} />
+	<PortfolioCard pageSize={3} />
 </Layout>
