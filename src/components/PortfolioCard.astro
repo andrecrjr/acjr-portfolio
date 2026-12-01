@@ -1,217 +1,711 @@
 ---
 import { notionService, type NotionPage } from "../lib/notion.ts";
+import ArrowIcon from "./ArrowIcon.astro";
 import "../styles/tokens.css";
 import "../styles/components/portfolio-card.css";
 
 export interface Props {
-  pageSize?: number;
-  filter?: any;
+	pageSize?: number;
+	filter?: unknown;
 }
 
-const { pageSize = 10, filter = undefined } = Astro.props;
+const { pageSize = 3, filter } = Astro.props;
 
 let portfolioItems: NotionPage[] = [];
 let error: string | null = null;
 
 try {
-  portfolioItems = filter
-    ? await notionService.getPagesByFilter(filter, pageSize)
-    : await notionService.getPages(pageSize);
+	portfolioItems = filter
+		? await notionService.getPagesByFilter(filter, pageSize)
+		: await notionService.getPages(pageSize);
 } catch (err) {
-  console.error("Failed to fetch portfolio items:", err);
-  error = "Selected work is temporarily unavailable.";
+	console.error("Failed to fetch portfolio items:", err);
+	error = "Selected work is temporarily unavailable.";
 }
 
 const configured = notionService.isConfigured();
-const projectCount = portfolioItems.length;
+const projects = portfolioItems.map((item, index) => ({
+	item,
+	index: String(index + 1).padStart(2, "0"),
+	href: getProjectUrl(item.url),
+}));
 
-const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-  });
+function getProjectUrl(value?: string): string | undefined {
+	if (!value) return undefined;
+
+	try {
+		const url = new URL(value);
+		return url.protocol === "http:" || url.protocol === "https:"
+			? url.href
+			: undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+function translateStatus(status: string | undefined, language: "en" | "pt") {
+	if (language === "en") return status;
+
+	return (
+		{
+			Active: "Em andamento",
+			Finished: "Concluído",
+		}[status ?? ""] ?? status
+	);
+}
+
+function translateTag(tag: string, language: "en" | "pt") {
+	if (language === "en") return tag;
+
+	return (
+		{
+			"Open Source": "Código aberto",
+			"Micro Saas": "Micro SaaS",
+			"Landing Page": "Página institucional",
+			Devtool: "Ferramenta para desenvolvedores",
+		}[tag] ?? tag
+	);
+}
 ---
 
 <div class="portfolio-container">
-  <header class="site-header">
-    <a class="site-brand" href="/">
-      <span class="brand-mark" aria-hidden="true">
-        AC
-      </span>
-      <span class="brand-name">
-        ACJR <span>/ portfolio</span>
-      </span>
-    </a>
+	<header class="site-header">
+		<a class="site-brand" href="/" aria-label="ACJR — home" data-site-brand>
+			<span>AC.JR.</span>
+		</a>
 
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+		<nav class="site-nav" aria-label="Primary navigation" data-site-nav>
+			<a href="#about">
+				<span data-language="en">ABOUT</span>
+				<span data-language="pt" hidden>
+					SOBRE
+				</span>
+			</a>
+			<a href="#work">
+				<span data-language="en">WORK</span>
+				<span data-language="pt" hidden>
+					TRABALHO
+				</span>
+			</a>
+			<a href="#contact">
+				<span data-language="en">CONTACT</span>
+				<span data-language="pt" hidden>
+					CONTATO
+				</span>
+			</a>
+		</nav>
 
-    <a class="header-contact" href="mailto:andre@ac-jr.com">
-      Build with me <span aria-hidden="true">↗</span>
-    </a>
-  </header>
+		<nav
+			class="language-switch"
+			data-language-nav
+			aria-label="Language selection"
+		>
+			<button type="button" data-language-button="en" aria-pressed="true">
+				EN
+			</button>
+			<span aria-hidden="true">/</span>
+			<button
+				type="button"
+				data-language-button="pt"
+				aria-pressed="false"
+			>
+				PT
+			</button>
+		</nav>
+	</header>
 
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <h1 id="hero-heading">
-          Building <span>clearer</span> digital products.
-        </h1>
-        <p class="hero-lede">
-          A selection of products, systems, and experiments I’ve designed and
-          built with React, TypeScript, Astro, and AI.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">
-            View selected work <span aria-hidden="true">↓</span>
-          </a>
-          <a class="button button-quiet" href="mailto:andre@ac-jr.com">
-            Build with me <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
+	<main id="main-content">
+		<section class="hero" aria-labelledby="hero-heading">
+			<div class="hero-art" aria-hidden="true"></div>
+			<picture class="portrait-space">
+				<source
+					srcset="/images/portrait-manga.webp"
+					type="image/webp"
+				/>
+				<img
+					class="hero-portrait"
+					src="/images/portrait-manga.png"
+					alt="Editorial illustration of André Carlos Jr."
+					data-portrait
+					data-alt-en="Editorial illustration of André Carlos Jr."
+					data-alt-pt="Ilustração editorial de André Carlos Jr."
+				/>
+			</picture>
 
-      <aside class="hero-aside" aria-label="Start a project">
-        <p class="hero-aside-label">Have a good problem?</p>
-        <p class="hero-aside-copy">
-          Let’s turn it into something people can use.
-        </p>
-        <a class="hero-aside-link" href="mailto:andre@ac-jr.com">
-          Start a conversation <span aria-hidden="true">↗</span>
-        </a>
-      </aside>
-    </section>
+			<div class="hero-content">
+				<p class="hero-kicker">
+					<span data-language="en">
+						Senior frontend engineer · Rio de Janeiro, BR
+					</span>
+					<span data-language="pt" hidden>
+						Engenheiro frontend sênior · Rio de Janeiro, BR
+					</span>
+				</p>
+				<h1 class="hero-title" id="hero-heading">
+					<span class="hero-title-line" data-language="en">
+						THE
+					</span>
+					<span
+						class="hero-title-line hero-title-light"
+						data-language="pt"
+						hidden
+					>
+						ARQUITETO
+					</span>
+					<span
+						class="hero-title-line hero-title-light"
+						data-language="en"
+					>
+						FRONTEND
+					</span>
+					<span
+						class="hero-title-line hero-title-red"
+						data-language="pt"
+						hidden
+					>
+						DE FRONTEND
+					</span>
+					<span
+						class="hero-title-line hero-title-red"
+						data-language="en"
+					>
+						ARCHITECT
+					</span>
+				</h1>
 
-    <section id="work" class="work-section" aria-labelledby="work-heading">
-      <header class="section-header">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-heading">Projects with a point of view.</h2>
-        </div>
-        <p class="section-count">
-          {projectCount > 0
-            ? `${String(projectCount).padStart(2, "0")} projects`
-            : "Curated work"}
-        </p>
-      </header>
+				<p class="hero-name">ANDRÉ CARLOS JR.</p>
+				<p class="hero-summary">
+					<span data-language="en">
+						I build resilient frontend systems for high-traffic
+						products — and tools that make teams faster.
+					</span>
+					<span data-language="pt" hidden>
+						Construo sistemas frontend resilientes para produtos de
+						alto tráfego e ferramentas que aceleram equipes.
+					</span>
+				</p>
+				<a class="hero-link" href="#work">
+					<span data-language="en">EXPLORE SELECTED WORK</span>
+					<span data-language="pt" hidden>
+						EXPLORE OS PROJETOS
+					</span>
+					<ArrowIcon direction="down" />
+				</a>
+			</div>
 
-      {error ? (
-        <div class="state-message state-message-error" role="status">
-          <span class="state-index">!</span>
-          <p>{error}</p>
-        </div>
-      ) : portfolioItems.length === 0 ? (
-        <div class="state-message" role="status">
-          <span class="state-index">00</span>
-          <div>
-            <p class="state-title">A short pause.</p>
-            <p>
-              {configured
-                ? "No projects are published yet."
-                : "Selected work is being curated and will appear here soon."}
-            </p>
-          </div>
-        </div>
-      ) : (
-        <div class="portfolio-grid">
-          {portfolioItems.map((item, index) => (
-            <article class="portfolio-card">
-              <div class="project-card-top">
-                <span class="project-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {item.status && (
-                  <span class="project-status">{item.status}</span>
-                )}
-              </div>
+			<div class="hero-index" aria-hidden="true">
+				<span>ACJR / 001</span>
+				<span data-language="en">
+					ARCHITECTURE / PERFORMANCE / DEVELOPER EXPERIENCE
+				</span>
+				<span data-language="pt" hidden>
+					ARQUITETURA / PERFORMANCE / EXPERIÊNCIA DE DESENVOLVIMENTO
+				</span>
+			</div>
+		</section>
 
-              <div class="card-content">
-                <h3 class="project-title">
-                  {item.url ? (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.title} <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    item.title
-                  )}
-                </h3>
+		<section
+			id="about"
+			class="chapter chapter-about"
+			aria-labelledby="about-heading"
+		>
+			<div class="chapter-rail">
+				<span class="chapter-number">
+					<span data-language="en">CHAPTER 01</span>
+					<span data-language="pt" hidden>
+						CAPÍTULO 01
+					</span>
+				</span>
+				<span class="chapter-rail-line" aria-hidden="true"></span>
+				<span class="chapter-index">01 — 04</span>
+			</div>
 
-                {item.description && (
-                  <p class="project-description">{item.description}</p>
-                )}
-              </div>
+			<div class="chapter-content">
+				<header class="chapter-heading">
+					<p class="chapter-kicker">
+						<span data-language="en">
+							A little about the person behind the interfaces
+						</span>
+						<span data-language="pt" hidden>
+							Um pouco sobre quem está por trás das interfaces
+						</span>
+					</p>
+					<h2 id="about-heading">
+						<span data-language="en">BEHIND THE CODE.</span>
+						<span data-language="pt" hidden>
+							POR TRÁS DO CÓDIGO.
+						</span>
+					</h2>
+				</header>
 
-              <footer class="project-card-footer">
-                {item.tags && item.tags.length > 0 && (
-                  <ul
-                    class="tech-tags"
-                    aria-label={`${item.title} technologies`}
-                  >
-                    {item.tags.map((tag) => (
-                      <li class="tech-tag">{tag}</li>
-                    ))}
-                  </ul>
-                )}
-                {item.lastEditedTime && (
-                  <time class="project-date" datetime={item.lastEditedTime}>
-                    {formatDate(item.lastEditedTime)}
-                  </time>
-                )}
-              </footer>
-            </article>
-          ))}
-        </div>
-      )}
-    </section>
+				<div class="about-grid">
+					<div class="about-copy">
+						<p class="about-lede">
+							<span data-language="en">
+								I make complex systems clear.
+							</span>
+							<span data-language="pt" hidden>
+								Deixo sistemas complexos claros.
+							</span>
+						</p>
+						<p>
+							<span data-language="en">
+								With 7+ years in frontend engineering, I’ve
+								moved from legacy web systems to products used
+								at scale. At Editora Globo, I worked across O
+								Globo, Vogue, and Marie Claire; now at Hitss
+								Brasil, I lead frontend architecture for Claro
+								Empresas’ SD-WAN platform.
+							</span>
+							<span data-language="pt" hidden>
+								Com mais de 7 anos em engenharia frontend,
+								passei da manutenção de sistemas legados a
+								produtos digitais de grande escala. Na Editora
+								Globo, trabalhei em O Globo, Vogue e Marie
+								Claire; hoje, na Hitss Brasil, lidero a
+								arquitetura frontend da plataforma SD-WAN da
+								Claro Empresas.
+							</span>
+						</p>
+						<p>
+							<span data-language="en">
+								My work connects product needs to browser-level
+								engineering: React and TypeScript architecture,
+								independent releases with Module Federation, and
+								performance work with measurable impact.
+								IndexedDB caching cut critical data loading from
+								13 seconds to about one second; an AI-assisted
+								merge-request tool I built reduced code-review
+								time by roughly 50%.
+							</span>
+							<span data-language="pt" hidden>
+								Conecto necessidades de produto à engenharia no
+								navegador: arquitetura com React e TypeScript,
+								deploys independentes com Module Federation e
+								performance com impacto mensurável. O cache com
+								IndexedDB reduziu o carregamento de dados
+								críticos de 13 segundos para cerca de 1 segundo;
+								uma ferramenta de análise de merge requests com
+								IA reduziu o tempo de code review em
+								aproximadamente 50%.
+							</span>
+						</p>
+						<p>
+							<span data-language="en">
+								I’m curious about the friction that slows teams
+								down, and I like turning what I find into tools.
+								Outside work, I’m building Mockzilla and Module
+								Federation Explorer.
+							</span>
+							<span data-language="pt" hidden>
+								Tenho curiosidade por aquilo que atrasa uma
+								equipe e gosto de transformar essas descobertas
+								em ferramentas. Fora do trabalho, construo o
+								Mockzilla e o Module Federation Explorer.
+							</span>
+						</p>
+					</div>
 
-    <section id="about" class="about-section" aria-labelledby="about-heading">
-      <p class="eyebrow">About</p>
-      <div class="about-content">
-        <h2 id="about-heading">Less noise. More useful software.</h2>
-        <p>
-          I care about the space where product thinking, interface craft, and
-          reliable engineering meet. The goal is simple: make complex things
-          feel clear.
-        </p>
-        <div class="about-stack" aria-label="Technology areas">
-          <span>React</span>
-          <span>TypeScript</span>
-          <span>Astro</span>
-          <span>AI tooling</span>
-        </div>
-      </div>
-    </section>
-  </main>
+					<div class="expertise">
+						<p class="expertise-heading">
+							<span data-language="en">MY EXPERTISE</span>
+							<span data-language="pt" hidden>
+								MINHAS ESPECIALIDADES
+							</span>
+						</p>
+						<ol class="expertise-list">
+							<li>
+								<span class="expertise-index">01</span>
+								<span>
+									<span data-language="en">
+										Frontend Architecture
+									</span>
+									<span data-language="pt" hidden>
+										Arquitetura Frontend
+									</span>
+								</span>
+							</li>
+							<li>
+								<span class="expertise-index">02</span>
+								<span>
+									<span data-language="en">
+										Performance Engineering
+									</span>
+									<span data-language="pt" hidden>
+										Engenharia de Performance
+									</span>
+								</span>
+							</li>
+							<li>
+								<span class="expertise-index">03</span>
+								<span>
+									<span data-language="en">
+										Developer Experience
+									</span>
+									<span data-language="pt" hidden>
+										Experiência do Desenvolvedor
+									</span>
+								</span>
+							</li>
+							<li>
+								<span class="expertise-index">04</span>
+								<span>
+									<span data-language="en">
+										Micro Front-End Ecosystems
+									</span>
+									<span data-language="pt" hidden>
+										Ecossistemas de Micro Frontends
+									</span>
+								</span>
+							</li>
+							<li>
+								<span class="expertise-index">05</span>
+								<span>
+									<span data-language="en">
+										AI-Assisted Development
+									</span>
+									<span data-language="pt" hidden>
+										Desenvolvimento Assistido por IA
+									</span>
+								</span>
+							</li>
+						</ol>
+						<div class="about-actions">
+							<a class="chapter-link" href="#work">
+								<span data-language="en">SEE THE WORK</span>
+								<span data-language="pt" hidden>
+									VEJA OS PROJETOS
+								</span>
+								<ArrowIcon direction="down" />
+							</a>
+							<a
+								class="chapter-link resume-link"
+								href="/resume/andre-carlos-resume-2026.pdf"
+								download
+								data-language="en"
+							>
+								DOWNLOAD RESUME
+								<ArrowIcon direction="down" />
+							</a>
+							<a
+								class="chapter-link resume-link"
+								href="/resume/curriculo-andre-jr-pt-br.pdf"
+								download
+								data-language="pt"
+								hidden
+							>
+								BAIXAR CURRÍCULO
+								<ArrowIcon direction="down" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 
-  <footer id="contact" class="site-footer">
-    <div>
-      <p class="eyebrow">Have a good problem?</p>
-      <a class="footer-email" href="mailto:andre@ac-jr.com">
-        andre@ac-jr.com
-      </a>
-    </div>
-    <nav class="footer-links" aria-label="Social links">
-      <a
-        href="https://github.com/andrecrjr"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub ↗
-      </a>
-      <a
-        href="https://linkedin.com/in/andrecrjr"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        LinkedIn ↗
-      </a>
-    </nav>
-  </footer>
+		<section
+			id="work"
+			class="chapter chapter-work"
+			aria-labelledby="work-heading"
+		>
+			<div class="chapter-rail">
+				<span class="chapter-number">
+					<span data-language="en">CHAPTER 02</span>
+					<span data-language="pt" hidden>
+						CAPÍTULO 02
+					</span>
+				</span>
+				<span class="chapter-rail-line" aria-hidden="true"></span>
+				<span class="chapter-index">02 — 04</span>
+			</div>
+
+			<div class="chapter-content">
+				<header class="work-heading chapter-heading">
+					<div>
+						<p class="chapter-kicker">
+							<span data-language="en">
+								Selected projects · live from Notion
+							</span>
+							<span data-language="pt" hidden>
+								Projetos selecionados · atualizados pelo Notion
+							</span>
+						</p>
+						<h2 id="work-heading">
+							<span data-language="en">BUILT WITH PURPOSE.</span>
+							<span data-language="pt" hidden>
+								FEITO COM PROPÓSITO.
+							</span>
+						</h2>
+					</div>
+					<p class="work-count">
+						<span data-language="en">
+							{String(projects.length).padStart(2, "0")} /
+							SELECTED
+						</span>
+						<span data-language="pt" hidden>
+							{String(projects.length).padStart(2, "0")} /
+							SELECIONADOS
+						</span>
+					</p>
+				</header>
+
+				{error ? (
+					<p class="project-state" role="status">
+						<span data-language="en">
+							Selected work is temporarily unavailable.
+						</span>
+						<span data-language="pt" hidden>
+							Os projetos estão temporariamente indisponíveis.
+						</span>
+					</p>
+				) : projects.length > 0 ? (
+					<div class="project-list">
+						{projects.map(({ item, index, href }) => (
+							<article class="project-entry">
+								<span class="project-number" aria-hidden="true">
+									{index}
+								</span>
+								<div class="project-copy">
+									<p class="project-tags">
+										{item.tags?.map((tag) => (
+											<span>
+												<span data-language="en">
+													{tag}
+												</span>
+												<span data-language="pt" hidden>
+													{translateTag(tag, "pt")}
+												</span>
+											</span>
+										))}
+									</p>
+									<h3>
+										{href ? (
+											<a
+												href={href}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												{item.title}
+											</a>
+										) : (
+											item.title
+										)}
+									</h3>
+									{item.description && (
+										<p class="project-description">
+											{item.description}
+										</p>
+									)}
+								</div>
+								<footer class="project-meta">
+									{item.status && (
+										<p>
+											<span data-language="en">
+												{item.status}
+											</span>
+											<span data-language="pt" hidden>
+												{translateStatus(
+													item.status,
+													"pt",
+												)}
+											</span>
+										</p>
+									)}
+									{href && (
+										<a
+											href={href}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											<span data-language="en">
+												VISIT
+											</span>
+											<span data-language="pt" hidden>
+												VISITAR
+											</span>
+											<ArrowIcon />
+										</a>
+									)}
+								</footer>
+							</article>
+						))}
+					</div>
+				) : (
+					<p class="project-state" role="status">
+						{configured ? (
+							<>
+								<span data-language="en">
+									No projects are published yet.
+								</span>
+								<span data-language="pt" hidden>
+									Nenhum projeto foi publicado ainda.
+								</span>
+							</>
+						) : (
+							<>
+								<span data-language="en">
+									Project feed is not configured yet.
+								</span>
+								<span data-language="pt" hidden>
+									A integração de projetos ainda não está
+									configurada.
+								</span>
+							</>
+						)}
+					</p>
+				)}
+			</div>
+		</section>
+	</main>
+
+	<footer
+		id="contact"
+		class="final-chapter"
+		aria-labelledby="contact-heading"
+	>
+		<div class="final-art" aria-hidden="true"></div>
+		<div class="final-chapter-inner">
+			<div class="chapter-rail final-rail">
+				<span class="chapter-number">
+					<span data-language="en">FINAL CHAPTER</span>
+					<span data-language="pt" hidden>
+						CAPÍTULO FINAL
+					</span>
+				</span>
+				<span class="chapter-rail-line" aria-hidden="true"></span>
+				<span class="chapter-index">04 — 04</span>
+			</div>
+
+			<div class="final-copy">
+				<p class="final-kicker">
+					<span data-language="en">
+						Something good starts with a conversation
+					</span>
+					<span data-language="pt" hidden>
+						Uma boa ideia começa com uma conversa
+					</span>
+				</p>
+				<h2 id="contact-heading">
+					<span data-language="en">
+						THE NEXT
+						<br />
+						CHAPTER STARTS HERE.
+					</span>
+					<span data-language="pt" hidden>
+						O PRÓXIMO
+						<br />
+						CAPÍTULO COMEÇA AQUI.
+					</span>
+				</h2>
+				<a class="contact-link" href="mailto:andre@ac-jr.com">
+					<span data-language="en">LET’S TALK</span>
+					<span data-language="pt" hidden>
+						VAMOS CONVERSAR
+					</span>
+					<ArrowIcon />
+				</a>
+			</div>
+
+			<div class="final-footer">
+				<nav
+					class="social-links"
+					aria-label="Social links"
+					data-social-nav
+				>
+					<a
+						href="https://github.com/andrecrjr"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GITHUB
+					</a>
+					<a
+						href="https://linkedin.com/in/andrecrjr"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						LINKEDIN
+					</a>
+					<a href="mailto:andre@ac-jr.com">EMAIL</a>
+				</nav>
+				<p class="to-be-continued">
+					<span data-language="en">TO BE CONTINUED...</span>
+					<span data-language="pt" hidden>
+						CONTINUA...
+					</span>
+				</p>
+			</div>
+		</div>
+	</footer>
 </div>
+
+<script>
+	type Language = "en" | "pt";
+
+	const languageButtons = document.querySelectorAll<HTMLButtonElement>(
+		"[data-language-button]",
+	);
+	const localizedContent =
+		document.querySelectorAll<HTMLElement>("[data-language]");
+	const languageNavigation = document.querySelector<HTMLElement>(
+		"[data-language-nav]",
+	);
+	const siteNavigation =
+		document.querySelector<HTMLElement>("[data-site-nav]");
+	const siteBrand =
+		document.querySelector<HTMLAnchorElement>("[data-site-brand]");
+	const socialNavigation =
+		document.querySelector<HTMLElement>("[data-social-nav]");
+	const portrait =
+		document.querySelector<HTMLImageElement>("[data-portrait]");
+
+	function setLanguage(language: Language) {
+		document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+		localizedContent.forEach((element) => {
+			element.hidden = element.dataset.language !== language;
+		});
+		languageButtons.forEach((button) => {
+			button.setAttribute(
+				"aria-pressed",
+				String(button.dataset.languageButton === language),
+			);
+		});
+		languageNavigation?.setAttribute(
+			"aria-label",
+			language === "pt" ? "Seleção de idioma" : "Language selection",
+		);
+		siteNavigation?.setAttribute(
+			"aria-label",
+			language === "pt" ? "Navegação principal" : "Primary navigation",
+		);
+		siteBrand?.setAttribute(
+			"aria-label",
+			language === "pt" ? "ACJR — página inicial" : "ACJR — home",
+		);
+		socialNavigation?.setAttribute(
+			"aria-label",
+			language === "pt" ? "Redes sociais" : "Social links",
+		);
+		if (portrait) {
+			portrait.alt =
+				portrait.dataset[language === "pt" ? "altPt" : "altEn"] ?? "";
+		}
+	}
+
+	languageButtons.forEach((button) => {
+		button.addEventListener("click", () => {
+			const language = button.dataset.languageButton;
+			if (language === "en" || language === "pt") setLanguage(language);
+		});
+	});
+
+	portrait?.addEventListener(
+		"error",
+		() => {
+			portrait.hidden = true;
+		},
+		{ once: true },
+	);
+
+	setLanguage("en");
+</script>

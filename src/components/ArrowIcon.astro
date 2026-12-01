@@ -1,0 +1,26 @@
+---
+export interface Props {
+	direction?: "down" | "up-right";
+}
+
+const { direction = "up-right" } = Astro.props;
+---
+
+<svg
+	class="arrow-icon"
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 16 16"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.6"
+	stroke-linecap="square"
+	stroke-linejoin="miter"
+	aria-hidden="true"
+	focusable="false"
+>
+	{direction === "down" ? (
+		<path d="M8 2v11m-4.5-4.5L8 13l4.5-4.5" />
+	) : (
+		<path d="M3 13 13 3M5 3h8v8" />
+	)}
+</svg>

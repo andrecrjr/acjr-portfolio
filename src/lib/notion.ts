@@ -1,4 +1,4 @@
-import { Client } from '@notionhq/client';
+import { Client, type PageObjectResponse } from '@notionhq/client';
 
 const notionApiKey = import.meta.env.NOTION_API_KEY || import.meta.env.NOTION_TOKEN;
 const notionDatabaseId = import.meta.env.NOTION_DATABASE_KEY || import.meta.env.NOTION_DATABASE_ID;
@@ -70,7 +70,11 @@ export class NotionService {
                 ],
             });
 
-            return response.results.map((page: any) => this.transformPage(page));
+            return Promise.all(
+                response.results.map((page) =>
+                    this.transformPageWithContent(page as PageObjectResponse),
+                ),
+            );
         } catch (error) {
             console.error('Error fetching Notion pages:', error);
             return [];
@@ -96,45 +100,72 @@ export class NotionService {
                 ],
             });
 
-            return response.results.map((page: any) => this.transformPage(page));
+            return Promise.all(
+                response.results.map((page) =>
+                    this.transformPageWithContent(page as PageObjectResponse),
+                ),
+            );
         } catch (error) {
             console.error('Error fetching filtered Notion pages:', error);
             return [];
         }
     }
 
-    private transformPage(page: any): NotionPage {
+    private async transformPageWithContent(page: PageObjectResponse): Promise<NotionPage> {
+        const transformedPage = this.transformPage(page);
+
+        if (transformedPage.description) {
+            return transformedPage;
+        }
+
+        try {
+            const response = await notion.blocks.children.list({
+                block_id: page.id,
+                page_size: 10,
+            });
+            const description = response.results
+                .map((block) =>
+                    block.type === 'paragraph' && 'paragraph' in block
+                        ? block.paragraph.rich_text
+                              .map((part) => part.plain_text)
+                              .join('')
+                              .trim()
+                        : '',
+                )
+                .find(Boolean);
+
+            return description ? { ...transformedPage, description } : transformedPage;
+        } catch (error) {
+            console.error(`Error fetching Notion page content (${page.id}):`, error);
+            return transformedPage;
+        }
+    }
+
+    private transformPage(page: PageObjectResponse): NotionPage {
         const properties = page.properties;
 
-        // Extract title (assuming there's a title property)
         const titleProperty = Object.values(properties).find(
-            (prop: any) => prop.type === 'title',
-        ) as any;
-        const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
+            (property) => property.type === 'title',
+        );
+        const title = titleProperty?.title.map((part) => part.plain_text).join('') || 'Untitled';
 
-        // Extract rich text description
         const descriptionProperty = Object.values(properties).find(
-            (prop: any) => prop.type === 'rich_text',
-        ) as any;
-        const description = descriptionProperty?.rich_text?.[0]?.plain_text || '';
+            (property) => property.type === 'rich_text',
+        );
+        const description = descriptionProperty?.rich_text.map((part) => part.plain_text).join('');
 
-        // Extract status (select property)
         const statusProperty = Object.values(properties).find(
-            (prop: any) => prop.type === 'select',
-        ) as any;
-        const status = statusProperty?.select?.name || '';
+            (property) => property.type === 'select',
+        );
+        const status = statusProperty?.select?.name;
 
-        // Extract tags (multi-select property)
         const tagsProperty = Object.values(properties).find(
-            (prop: any) => prop.type === 'multi_select',
-        ) as any;
-        const tags = tagsProperty?.multi_select?.map((tag: any) => tag.name) || [];
+            (property) => property.type === 'multi_select',
+        );
+        const tags = tagsProperty?.multi_select.map((tag) => tag.name) || [];
 
-        // Extract URL
-        const urlProperty = Object.values(properties).find(
-            (prop: any) => prop.type === 'url',
-        ) as any;
-        const url = urlProperty?.url || '';
+        const urlProperty = Object.values(properties).find((property) => property.type === 'url');
+        const url = urlProperty?.url;
 
         return {
             id: page.id,
@@ -145,7 +176,7 @@ export class NotionService {
             url,
             createdTime: page.created_time,
             lastEditedTime: page.last_edited_time,
-            properties: properties, // Keep original properties for flexibility
+            properties,
         };
     }
 }
