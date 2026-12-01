@@ -1,11 +1,11 @@
 {
   "name": "ACJR — André Carlos Junior",
   "short_name": "ACJR",
-  "description": "Portfolio of André Carlos Junior: focused digital interfaces and product systems.",
+  "description": "André Carlos Junior — senior frontend engineer focused on architecture, performance, and developer experience.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0c0b",
-  "theme_color": "#0b0c0b",
+  "background_color": "#eee9de",
+  "theme_color": "#eee9de",
   "icons": [
     {
       "src": "/favicon.svg",

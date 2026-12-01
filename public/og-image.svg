@@ -1,10 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#0B0C0B"/>
-  <path d="M0 500C220 390 330 530 520 410C710 290 820 370 1200 120" stroke="#9FE0BD" stroke-opacity=".35" stroke-width="2"/>
-  <path d="M0 535C220 425 330 565 520 445C710 325 820 405 1200 155" stroke="#E7B878" stroke-opacity=".28" stroke-width="1"/>
-  <rect x="76" y="76" width="76" height="76" rx="16" fill="#9FE0BD"/>
-  <text x="114" y="124" fill="#0B0C0B" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">AC</text>
-  <text x="76" y="300" fill="#F2F1EB" font-family="Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="-3">André Carlos Junior</text>
-  <text x="80" y="370" fill="#9FE0BD" font-family="Arial, sans-serif" font-size="30">Frontend engineer · Digital products · AI</text>
-  <text x="80" y="540" fill="#70786F" font-family="monospace" font-size="20">acjr.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+	<defs>
+		<pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+			<circle cx="2" cy="2" r="1.4" fill="#080808" fill-opacity=".72" />
+		</pattern>
+		<linearGradient id="fade" x1="0" x2="1">
+			<stop offset="0" stop-color="#080808" stop-opacity="0" />
+			<stop offset="1" stop-color="#080808" stop-opacity=".5" />
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="630" fill="#080808" />
+	<g fill="none" stroke="#eee9de" stroke-opacity=".18" stroke-width="2">
+		<path d="M890 300 1200 0M890 300l310 110M890 300l260 330M890 300 620 630M890 300 570 460M890 300l-180-300" />
+	</g>
+	<path d="m856 44 78 40 122-16 31 85 113 28-10 112 10 128-88 30-58 117-101-54-94 69-63-90-116-2 35-105-63-82 87-64-6-103 91-17z" fill="#d9221d" />
+	<path d="m856 44 78 40 122-16 31 85 113 28-10 112 10 128-88 30-58 117-101-54-94 69-63-90-116-2 35-105-63-82 87-64-6-103 91-17z" fill="url(#halftone)" />
+	<path d="M705 0h495v630H760c87-126 117-242 65-360-36-83-74-171-120-270z" fill="url(#fade)" />
+	<image href="/images/portrait-manga.webp" x="780" y="0" width="420" height="630" preserveAspectRatio="xMidYMax meet" />
+	<text x="68" y="70" fill="#eee9de" font-family="monospace" font-size="21" font-weight="700" letter-spacing="4">AC.JR. / 001</text>
+	<text x="57" y="203" fill="#eee9de" font-family="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" font-size="128" font-style="italic" font-weight="900" letter-spacing="-7">THE</text>
+	<text x="54" y="323" fill="#eee9de" font-family="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" font-size="122" font-style="italic" font-weight="900" letter-spacing="-7">FRONTEND</text>
+	<text x="44" y="438" fill="#d9221d" font-family="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" font-size="116" font-style="italic" font-weight="900" letter-spacing="-7">ARCHITECT</text>
+	<path d="M70 482h575" stroke="#d9221d" stroke-width="2" />
+	<text x="70" y="526" fill="#eee9de" font-family="monospace" font-size="20" font-weight="700" letter-spacing="2">SENIOR FRONTEND ENGINEER · RIO DE JANEIRO</text>
+	<text x="70" y="582" fill="#d6cfc1" font-family="monospace" font-size="15" font-weight="700" letter-spacing="1">ARCHITECTURE / PERFORMANCE / DEVELOPER EXPERIENCE</text>
 </svg>

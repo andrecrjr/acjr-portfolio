@@ -6,7 +6,6 @@ export interface Props {
 	ogImage?: string;
 	ogImageAlt?: string;
 	ogType?: string;
-	twitterHandle?: string;
 	canonicalURL?: string;
 	noindex?: boolean;
 	lang?: string;
@@ -14,13 +13,12 @@ export interface Props {
 }
 
 const {
-	title = "André Carlos Junior — Frontend Engineer",
-	description = "Portfolio of André Carlos Junior: focused digital interfaces, product systems, and experiments with technology.",
+	title = "André Carlos Junior — The Frontend Architect",
+	description = "Senior frontend engineer in Rio de Janeiro building scalable React systems, high-traffic platforms, and developer tools.",
 	author = "André Carlos Junior",
-	ogImage = "/og-image.svg",
-	ogImageAlt = "ACJR — André Carlos Junior, frontend engineer",
+	ogImage = "/og-image.png",
+	ogImageAlt = "Black-and-white manga portrait of André Carlos Junior beside The Frontend Architect title",
 	ogType = "website",
-	twitterHandle,
 	canonicalURL: providedCanonicalURL,
 	noindex = false,
 	lang = "en",
@@ -28,7 +26,8 @@ const {
 } = Astro.props;
 
 const siteURL = Astro.site ?? Astro.url;
-const canonicalURL = providedCanonicalURL ?? new URL(Astro.url.pathname, siteURL).toString();
+const canonicalURL =
+	providedCanonicalURL ?? new URL(Astro.url.pathname, siteURL).toString();
 const imageURL = new URL(ogImage, siteURL).toString();
 const pageTitle = title.includes("ACJR") ? title : `${title} | ACJR`;
 const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
@@ -62,21 +61,29 @@ const openGraphLocale = lang.toLowerCase().startsWith("pt") ? "pt_BR" : "en_US";
 
 		<meta property="og:type" content={ogType} />
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:title" content={pageTitle} />
+		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={imageURL} />
+		<meta property="og:image:secure_url" content={imageURL} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={ogImageAlt} />
 		<meta property="og:locale" content={openGraphLocale} />
+		<meta property="og:locale:alternate" content="pt_BR" />
 		<meta property="og:site_name" content="ACJR" />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={imageURL} />
-		{twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
+		<meta name="twitter:image:alt" content={ogImageAlt} />
 
 		{structuredData && (
-			<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+			<script
+				type="application/ld+json"
+				set:html={JSON.stringify(structuredData)}
+			/>
 		)}
 	</head>
 	<body>
