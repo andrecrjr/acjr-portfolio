@@ -1,6 +1,8 @@
 ---
 import { notionService, type NotionPage } from "../lib/notion.ts";
+import { getTechnologyIcon } from "../lib/technology-icons.ts";
 import ArrowIcon from "./ArrowIcon.astro";
+import TechnologyBadges from "./TechnologyBadges.astro";
 import "../styles/tokens.css";
 import "../styles/components/portfolio-card.css";
 
@@ -28,6 +30,10 @@ const projects = portfolioItems.map((item, index) => ({
 	item,
 	index: String(index + 1).padStart(2, "0"),
 	href: getProjectUrl(item.url),
+	technologies:
+		item.technologies?.length
+			? item.technologies
+			: (item.tags ?? []).filter((tag) => getTechnologyIcon(tag)),
 }));
 
 function getProjectUrl(value?: string): string | undefined {
@@ -121,7 +127,9 @@ function translateTag(tag: string, language: "en" | "pt") {
 
 	<main id="main-content">
 		<section class="hero" aria-labelledby="hero-heading">
-			<div class="hero-art" aria-hidden="true"></div>
+			<div class="hero-art" aria-hidden="true">
+				<span class="hero-trajectory"></span>
+			</div>
 			<picture class="portrait-space">
 				<source
 					srcset="/images/portrait-manga.webp"
@@ -250,12 +258,24 @@ function translateTag(tag: string, language: "en" | "pt") {
 					</div>
 
 					<div class="expertise">
-						<p class="expertise-heading">
-							<span data-language="en">TECHNICAL FOCUS</span>
-							<span data-language="pt" hidden>
-								FOCO TÉCNICO
-							</span>
-						</p>
+						<div class="expertise-heading-row">
+							<p class="expertise-heading">
+								<span data-language="en">TECHNICAL FOCUS</span>
+								<span data-language="pt" hidden>
+									FOCO TÉCNICO
+								</span>
+							</p>
+							<img
+								class="expertise-art"
+								src="/icons/technology/web-development.png"
+								alt=""
+								aria-hidden="true"
+								width="72"
+								height="72"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
 						<ol class="expertise-list">
 							<li>
 								<span class="expertise-index">01</span>
@@ -380,16 +400,28 @@ function translateTag(tag: string, language: "en" | "pt") {
 							</span>
 						</h2>
 					</div>
-					<p class="work-count">
-						<span data-language="en">
-							{String(projects.length).padStart(2, "0")} /
-							SELECTED
-						</span>
-						<span data-language="pt" hidden>
-							{String(projects.length).padStart(2, "0")} /
-							SELECIONADOS
-						</span>
-					</p>
+					<div class="work-heading-marker">
+						<img
+							class="work-heading-art"
+							src="/icons/technology/frontend.png"
+							alt=""
+							aria-hidden="true"
+							width="72"
+							height="72"
+							loading="lazy"
+							decoding="async"
+						/>
+						<p class="work-count">
+							<span data-language="en">
+								{String(projects.length).padStart(2, "0")} /
+								SELECTED
+							</span>
+							<span data-language="pt" hidden>
+								{String(projects.length).padStart(2, "0")} /
+								SELECIONADOS
+							</span>
+						</p>
+					</div>
 				</header>
 
 				{error ? (
@@ -403,7 +435,7 @@ function translateTag(tag: string, language: "en" | "pt") {
 					</p>
 				) : projects.length > 0 ? (
 					<div class="project-list">
-						{projects.map(({ item, index, href }) => (
+						{projects.map(({ item, index, href, technologies }) => (
 							<article class="project-entry">
 								<span class="project-number" aria-hidden="true">
 									{index}
@@ -439,6 +471,7 @@ function translateTag(tag: string, language: "en" | "pt") {
 											{item.description}
 										</p>
 									)}
+									<TechnologyBadges technologies={technologies} />
 								</div>
 								<footer class="project-meta">
 									{item.status && (

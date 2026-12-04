@@ -1,0 +1,33 @@
+---
+import { getTechnologyIcon } from "../lib/technology-icons.ts";
+
+interface Props {
+	technologies: string[];
+}
+
+const { technologies } = Astro.props;
+---
+
+{technologies.length > 0 && (
+	<ul class="project-technologies">
+		{technologies.map((technology) => {
+			const icon = getTechnologyIcon(technology);
+
+			return (
+				<li class="project-technology">
+					{icon && (
+						<img
+							src={icon}
+							alt=""
+							width="24"
+							height="24"
+							loading="lazy"
+							decoding="async"
+						/>
+					)}
+					<span>{technology}</span>
+				</li>
+			);
+		})}
+	</ul>
+)}

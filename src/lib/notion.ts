@@ -13,6 +13,7 @@ export interface NotionPage {
     description?: string;
     status?: string;
     tags?: string[];
+    technologies?: string[];
     url?: string;
     createdTime: string;
     lastEditedTime: string;
@@ -143,6 +144,15 @@ export class NotionService {
 
     private transformPage(page: PageObjectResponse): NotionPage {
         const properties = page.properties;
+        const isTechnologyProperty = (name: string) =>
+            [
+                'tech',
+                'technologies',
+                'technology',
+                'techstack',
+                'stack',
+                'technologystack',
+            ].includes(name.toLowerCase().replace(/[^a-z0-9]/g, ''));
 
         const titleProperty = Object.values(properties).find(
             (property) => property.type === 'title',
@@ -159,10 +169,17 @@ export class NotionService {
         );
         const status = statusProperty?.select?.name;
 
-        const tagsProperty = Object.values(properties).find(
-            (property) => property.type === 'multi_select',
-        );
+        const tagsProperty = Object.entries(properties).find(
+            ([name, property]) => property.type === 'multi_select' && !isTechnologyProperty(name),
+        )?.[1];
         const tags = tagsProperty?.multi_select.map((tag) => tag.name) || [];
+        const technologiesProperty = Object.entries(properties).find(
+            ([name, property]) => property.type === 'multi_select' && isTechnologyProperty(name),
+        )?.[1];
+        const technologies =
+            technologiesProperty?.type === 'multi_select'
+                ? technologiesProperty.multi_select.map((technology) => technology.name)
+                : [];
 
         const urlProperty = Object.values(properties).find((property) => property.type === 'url');
         const url = urlProperty?.url;
@@ -173,6 +190,7 @@ export class NotionService {
             description,
             status,
             tags,
+            technologies,
             url,
             createdTime: page.created_time,
             lastEditedTime: page.last_edited_time,
