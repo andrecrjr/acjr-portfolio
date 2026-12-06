@@ -2,6 +2,7 @@ import { Client, type PageObjectResponse } from '@notionhq/client';
 
 const notionApiKey = import.meta.env.NOTION_API_KEY || import.meta.env.NOTION_TOKEN;
 const notionDatabaseId = import.meta.env.NOTION_DATABASE_KEY || import.meta.env.NOTION_DATABASE_ID;
+const orderSort = { property: 'Order', direction: 'ascending' } as const;
 
 const notion = new Client({
     auth: notionApiKey,
@@ -63,12 +64,7 @@ export class NotionService {
                 data_source_id: await this.getDataSourceId(),
                 page_size: pageSize,
                 result_type: 'page',
-                sorts: [
-                    {
-                        timestamp: 'last_edited_time',
-                        direction: 'descending',
-                    },
-                ],
+                sorts: [orderSort],
             });
 
             return Promise.all(
@@ -97,12 +93,7 @@ export class NotionService {
                     data_source_id: await this.getDataSourceId(),
                     page_size: 100,
                     result_type: 'page',
-                    sorts: [
-                        {
-                            timestamp: 'last_edited_time',
-                            direction: 'descending',
-                        },
-                    ],
+                    sorts: [orderSort],
                     ...(cursor ? { start_cursor: cursor } : {}),
                 });
 
@@ -133,12 +124,7 @@ export class NotionService {
                 filter,
                 page_size: pageSize,
                 result_type: 'page',
-                sorts: [
-                    {
-                        timestamp: 'last_edited_time',
-                        direction: 'descending',
-                    },
-                ],
+                sorts: [orderSort],
             });
 
             return Promise.all(

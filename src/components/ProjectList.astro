@@ -1,6 +1,5 @@
 ---
 import type { NotionPage } from "../lib/notion.ts";
-import { getTechnologyIcon } from "../lib/technology-icons.ts";
 import TechnologyBadges from "./TechnologyBadges.astro";
 
 export interface Props {
@@ -14,10 +13,7 @@ const projects = items.map((item, index) => ({
 	item,
 	index: String(index + 1).padStart(2, "0"),
 	href: getProjectUrl(item.url),
-	technologies:
-		item.technologies?.length
-			? item.technologies
-			: (item.tags ?? []).filter((tag) => getTechnologyIcon(tag)),
+	technologies: [...new Set([...(item.tags ?? []), ...(item.technologies ?? [])])],
 }));
 
 function getProjectUrl(value?: string): string | undefined {
@@ -42,16 +38,6 @@ function translateStatus(status: string) {
 	);
 }
 
-function translateTag(tag: string) {
-	return (
-		{
-			"Open Source": "Código aberto",
-			"Micro Saas": "Micro SaaS",
-			"Landing Page": "Página institucional",
-			Devtool: "Ferramenta para desenvolvedores",
-		}[tag] ?? tag
-	);
-}
 ---
 
 <div class="project-list">
@@ -59,18 +45,6 @@ function translateTag(tag: string) {
 		<article class="project-entry">
 			<span class="project-number" aria-hidden="true">{index}</span>
 			<div class="project-copy">
-				{item.tags?.length ? (
-					<p class="project-tags">
-						{item.tags.map((tag) => (
-							<span>
-								<span data-language="en">{tag}</span>
-								<span data-language="pt" hidden>
-									{translateTag(tag)}
-								</span>
-							</span>
-						))}
-					</p>
-				) : null}
 				<ProjectTitle class="project-title">
 					{href ? (
 						<a href={href} target="_blank" rel="noopener noreferrer">

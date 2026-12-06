@@ -358,7 +358,6 @@
 .chapter-number,
 .chapter-index,
 .expertise-heading,
-.project-tags,
 .project-meta,
 .final-kicker,
 .social-links,
@@ -773,18 +772,10 @@
     min-width: 0;
 }
 
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem 1rem;
-    margin: 0 0 0.9rem;
-    color: var(--muted);
-    font-size: 0.58rem;
-}
-
 .project-technologies {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.45rem;
     margin: 1rem 0 0;
     padding: 0;
@@ -795,6 +786,7 @@
     display: inline-flex;
     min-height: 2rem;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
     border: 1px solid var(--line);
     padding: 0.25rem 0.5rem;
@@ -802,6 +794,7 @@
     color: var(--ink);
     font: 700 0.6rem/1.2 var(--mono);
     letter-spacing: 0.04em;
+    text-align: center;
     text-transform: uppercase;
 }
 
