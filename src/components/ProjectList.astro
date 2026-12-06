@@ -1,6 +1,5 @@
 ---
 import type { NotionPage } from "../lib/notion.ts";
-import { getTechnologyIcon } from "../lib/technology-icons.ts";
 import TechnologyBadges from "./TechnologyBadges.astro";
 
 export interface Props {
@@ -14,10 +13,8 @@ const projects = items.map((item, index) => ({
 	item,
 	index: String(index + 1).padStart(2, "0"),
 	href: getProjectUrl(item.url),
-	technologies:
-		item.technologies?.length
-			? item.technologies
-			: (item.tags ?? []).filter((tag) => getTechnologyIcon(tag)),
+	previewId: hasWebsitePreview(item.url) ? item.id : undefined,
+	technologies: [...new Set([...(item.tags ?? []), ...(item.technologies ?? [])])],
 }));
 
 function getProjectUrl(value?: string): string | undefined {
@@ -33,6 +30,14 @@ function getProjectUrl(value?: string): string | undefined {
 	}
 }
 
+function hasWebsitePreview(value?: string): boolean {
+	const href = getProjectUrl(value);
+	if (!href) return false;
+
+	const hostname = new URL(href).hostname.toLowerCase();
+	return hostname !== "github.com" && !hostname.endsWith(".github.com");
+}
+
 function translateStatus(status: string) {
 	return (
 		{
@@ -42,35 +47,13 @@ function translateStatus(status: string) {
 	);
 }
 
-function translateTag(tag: string) {
-	return (
-		{
-			"Open Source": "Código aberto",
-			"Micro Saas": "Micro SaaS",
-			"Landing Page": "Página institucional",
-			Devtool: "Ferramenta para desenvolvedores",
-		}[tag] ?? tag
-	);
-}
 ---
 
 <div class="project-list">
-	{projects.map(({ item, index, href, technologies }) => (
-		<article class="project-entry">
+	{projects.map(({ item, index, href, previewId, technologies }) => (
+		<article class:list={["project-entry", { "has-preview": Boolean(previewId) }]}>
 			<span class="project-number" aria-hidden="true">{index}</span>
 			<div class="project-copy">
-				{item.tags?.length ? (
-					<p class="project-tags">
-						{item.tags.map((tag) => (
-							<span>
-								<span data-language="en">{tag}</span>
-								<span data-language="pt" hidden>
-									{translateTag(tag)}
-								</span>
-							</span>
-						))}
-					</p>
-				) : null}
 				<ProjectTitle class="project-title">
 					{href ? (
 						<a href={href} target="_blank" rel="noopener noreferrer">
@@ -85,6 +68,25 @@ function translateTag(tag: string) {
 				)}
 				<TechnologyBadges technologies={technologies} />
 			</div>
+			{previewId && href && (
+				<a
+					class="project-preview-link"
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Open ${item.title} website`}
+				>
+					<figure class="project-preview" aria-hidden="true">
+						<img
+							data-preview-id={previewId}
+							alt=""
+							width="960"
+						height="600"
+							decoding="async"
+						/>
+					</figure>
+				</a>
+			)}
 			<footer class="project-meta">
 				{item.status && (
 					<p>
@@ -98,3 +100,74 @@ function translateTag(tag: string) {
 		</article>
 	))}
 </div>
+
+<script>
+	const previews = document.querySelectorAll<HTMLImageElement>("img[data-preview-id]");
+	const objectUrls = new Set<string>();
+
+	function removePreview(image: HTMLImageElement) {
+		image.closest(".project-entry")?.classList.remove("has-preview");
+		image.closest(".project-preview-link")?.remove();
+	}
+
+	async function loadPreview(image: HTMLImageElement) {
+		try {
+			const response = await fetch(
+				`/api/project-preview/${encodeURIComponent(image.dataset.previewId ?? "")}`,
+				{ signal: AbortSignal.timeout(20_000), credentials: "same-origin" },
+			);
+			if (!response.ok || !response.headers.get("content-type")?.startsWith("image/png")) {
+				throw new Error("Preview unavailable");
+			}
+
+			const objectUrl = URL.createObjectURL(await response.blob());
+			if (!image.isConnected) {
+				URL.revokeObjectURL(objectUrl);
+				return;
+			}
+
+			objectUrls.add(objectUrl);
+			image.addEventListener(
+				"error",
+				() => {
+					URL.revokeObjectURL(objectUrl);
+					objectUrls.delete(objectUrl);
+					removePreview(image);
+				},
+				{ once: true },
+			);
+			image.src = objectUrl;
+			image.classList.add("is-loaded");
+		} catch {
+			removePreview(image);
+		}
+	}
+
+	if ("IntersectionObserver" in window) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						const image = entry.target as HTMLImageElement;
+						observer.unobserve(image);
+						void loadPreview(image);
+					}
+				}
+			},
+			{ rootMargin: "240px 0px" },
+		);
+
+		for (const image of previews) observer.observe(image);
+	} else {
+		for (const image of previews) void loadPreview(image);
+	}
+
+	window.addEventListener(
+		"pagehide",
+		() => {
+			for (const objectUrl of objectUrls) URL.revokeObjectURL(objectUrl);
+			objectUrls.clear();
+		},
+		{ once: true },
+	);
+</script>

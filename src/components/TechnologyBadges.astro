@@ -6,6 +6,18 @@ interface Props {
 }
 
 const { technologies } = Astro.props;
+
+function translateTag(tag: string) {
+	return (
+		{
+			"Open Source": "Código aberto",
+			"Micro Saas": "Micro SaaS",
+			"Landing Page": "Página institucional",
+			"Site Institucional": "Site institucional",
+			Devtool: "Ferramenta para desenvolvedores",
+		}[tag] ?? tag
+	);
+}
 ---
 
 {technologies.length > 0 && (
@@ -27,7 +39,8 @@ const { technologies } = Astro.props;
 							aria-hidden="true"
 						/>
 					)}
-					<span>{technology}</span>
+					<span data-language="en">{technology}</span>
+					<span data-language="pt" hidden>{translateTag(technology)}</span>
 				</li>
 			);
 		})}
@@ -42,6 +55,7 @@ const { technologies } = Astro.props;
 	for (const icon of icons) {
 		if (icon.complete) {
 			if (icon.naturalWidth > 0) icon.classList.add("is-loaded");
+			else icon.remove();
 			continue;
 		}
 
@@ -50,5 +64,6 @@ const { technologies } = Astro.props;
 			() => icon.classList.add("is-loaded"),
 			{ once: true },
 		);
+		icon.addEventListener("error", () => icon.remove(), { once: true });
 	}
 </script>

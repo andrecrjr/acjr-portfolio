@@ -358,7 +358,6 @@
 .chapter-number,
 .chapter-index,
 .expertise-heading,
-.project-tags,
 .project-meta,
 .final-kicker,
 .social-links,
@@ -741,6 +740,45 @@
     box-shadow: 0.45rem 0.45rem 0 var(--ink);
 }
 
+.project-entry.has-preview {
+    grid-template-columns: clamp(4rem, 8vw, 7rem) minmax(0, 1fr) minmax(9rem, 23%) auto;
+}
+
+.project-preview-link {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-preview {
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    margin: 0;
+    border: 2px solid var(--ink);
+    background:
+        repeating-linear-gradient(
+            132deg,
+            transparent 0 0.55rem,
+            rgba(8, 8, 8, 0.12) 0.55rem 0.62rem
+        ),
+        var(--paper-shadow);
+    box-shadow: 0.2rem 0.2rem 0 var(--ink);
+}
+
+.project-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0;
+}
+
+.project-preview img.is-loaded {
+    opacity: 1;
+}
+
 .project-entry::before {
     position: absolute;
     top: 0;
@@ -773,18 +811,10 @@
     min-width: 0;
 }
 
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem 1rem;
-    margin: 0 0 0.9rem;
-    color: var(--muted);
-    font-size: 0.58rem;
-}
-
 .project-technologies {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.45rem;
     margin: 1rem 0 0;
     padding: 0;
@@ -795,6 +825,7 @@
     display: inline-flex;
     min-height: 2rem;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
     border: 1px solid var(--line);
     padding: 0.25rem 0.5rem;
@@ -802,6 +833,7 @@
     color: var(--ink);
     font: 700 0.6rem/1.2 var(--mono);
     letter-spacing: 0.04em;
+    text-align: center;
     text-transform: uppercase;
 }
 
@@ -1034,6 +1066,19 @@
     .about-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
+    }
+
+    .project-entry.has-preview {
+        grid-template-columns: 3.3rem minmax(0, 1fr);
+    }
+
+    .project-preview-link,
+    .project-meta {
+        grid-column: 2;
+    }
+
+    .project-preview-link {
+        width: min(100%, 24rem);
     }
 
     .final-chapter-inner {
