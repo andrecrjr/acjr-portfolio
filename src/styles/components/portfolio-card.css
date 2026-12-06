@@ -752,7 +752,6 @@
 }
 
 .project-preview {
-    position: relative;
     aspect-ratio: 8 / 5;
     overflow: hidden;
     margin: 0;
@@ -778,17 +777,6 @@
 
 .project-preview img.is-loaded {
     opacity: 1;
-}
-
-.project-preview figcaption {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    padding: 0.3rem 0.45rem;
-    background: var(--red);
-    color: var(--paper);
-    font: 700 0.55rem/1.2 var(--mono);
-    letter-spacing: 0.08em;
 }
 
 .project-entry::before {
