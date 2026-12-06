@@ -1,6 +1,9 @@
 ---
-import { notionService, type NotionPage } from "../lib/notion.ts";
+import { notionService } from "../lib/notion.ts";
+import type { NotionPage } from "../lib/notion.ts";
 import ArrowIcon from "./ArrowIcon.astro";
+import ProjectList from "./ProjectList.astro";
+import SiteHeader from "./SiteHeader.astro";
 import "../styles/tokens.css";
 import "../styles/components/portfolio-card.css";
 
@@ -24,104 +27,16 @@ try {
 }
 
 const configured = notionService.isConfigured();
-const projects = portfolioItems.map((item, index) => ({
-	item,
-	index: String(index + 1).padStart(2, "0"),
-	href: getProjectUrl(item.url),
-}));
-
-function getProjectUrl(value?: string): string | undefined {
-	if (!value) return undefined;
-
-	try {
-		const url = new URL(value);
-		return url.protocol === "http:" || url.protocol === "https:"
-			? url.href
-			: undefined;
-	} catch {
-		return undefined;
-	}
-}
-
-function translateStatus(status: string | undefined, language: "en" | "pt") {
-	if (language === "en") return status;
-
-	return (
-		{
-			Active: "Em andamento",
-			Finished: "Concluído",
-		}[status ?? ""] ?? status
-	);
-}
-
-function translateTag(tag: string, language: "en" | "pt") {
-	if (language === "en") return tag;
-
-	return (
-		{
-			"Open Source": "Código aberto",
-			"Micro Saas": "Micro SaaS",
-			"Landing Page": "Página institucional",
-			Devtool: "Ferramenta para desenvolvedores",
-		}[tag] ?? tag
-	);
-}
 ---
 
 <div class="portfolio-container">
-	<header class="site-header">
-		<a
-			class="site-brand"
-			href="/"
-			aria-label="AC.JR. — home"
-			data-site-brand
-		>
-			<span>AC.JR.</span>
-		</a>
-
-		<nav class="site-nav" aria-label="Primary navigation" data-site-nav>
-			<a href="#about">
-				<span data-language="en">ABOUT</span>
-				<span data-language="pt" hidden>
-					SOBRE
-				</span>
-			</a>
-			<a href="#work">
-				<span data-language="en">WORK</span>
-				<span data-language="pt" hidden>
-					TRABALHO
-				</span>
-			</a>
-			<a href="#contact">
-				<span data-language="en">CONTACT</span>
-				<span data-language="pt" hidden>
-					CONTATO
-				</span>
-			</a>
-		</nav>
-
-		<nav
-			class="language-switch"
-			data-language-nav
-			aria-label="Language selection"
-		>
-			<button type="button" data-language-button="en" aria-pressed="true">
-				EN
-			</button>
-			<span aria-hidden="true">/</span>
-			<button
-				type="button"
-				data-language-button="pt"
-				aria-pressed="false"
-			>
-				PT
-			</button>
-		</nav>
-	</header>
+	<SiteHeader />
 
 	<main id="main-content">
 		<section class="hero" aria-labelledby="hero-heading">
-			<div class="hero-art" aria-hidden="true"></div>
+			<div class="hero-art" aria-hidden="true">
+				<span class="hero-trajectory"></span>
+			</div>
 			<picture class="portrait-space">
 				<source
 					srcset="/images/portrait-manga.webp"
@@ -250,12 +165,24 @@ function translateTag(tag: string, language: "en" | "pt") {
 					</div>
 
 					<div class="expertise">
-						<p class="expertise-heading">
-							<span data-language="en">TECHNICAL FOCUS</span>
-							<span data-language="pt" hidden>
-								FOCO TÉCNICO
-							</span>
-						</p>
+						<div class="expertise-heading-row">
+							<p class="expertise-heading">
+								<span data-language="en">TECHNICAL FOCUS</span>
+								<span data-language="pt" hidden>
+									FOCO TÉCNICO
+								</span>
+							</p>
+							<img
+								class="expertise-art"
+								src="/icons/technology/web-development.png"
+								alt=""
+								aria-hidden="true"
+								width="72"
+								height="72"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
 						<ol class="expertise-list">
 							<li>
 								<span class="expertise-index">01</span>
@@ -380,16 +307,28 @@ function translateTag(tag: string, language: "en" | "pt") {
 							</span>
 						</h2>
 					</div>
-					<p class="work-count">
-						<span data-language="en">
-							{String(projects.length).padStart(2, "0")} /
-							SELECTED
-						</span>
-						<span data-language="pt" hidden>
-							{String(projects.length).padStart(2, "0")} /
-							SELECIONADOS
-						</span>
-					</p>
+					<div class="work-heading-marker">
+						<img
+							class="work-heading-art"
+							src="/icons/technology/frontend.png"
+							alt=""
+							aria-hidden="true"
+							width="72"
+							height="72"
+							loading="lazy"
+							decoding="async"
+						/>
+						<p class="work-count">
+							<span data-language="en">
+								{String(portfolioItems.length).padStart(2, "0")} /
+								SELECTED
+							</span>
+							<span data-language="pt" hidden>
+								{String(portfolioItems.length).padStart(2, "0")} /
+								SELECIONADOS
+							</span>
+						</p>
+					</div>
 				</header>
 
 				{error ? (
@@ -401,63 +340,8 @@ function translateTag(tag: string, language: "en" | "pt") {
 							Os projetos estão temporariamente indisponíveis.
 						</span>
 					</p>
-				) : projects.length > 0 ? (
-					<div class="project-list">
-						{projects.map(({ item, index, href }) => (
-							<article class="project-entry">
-								<span class="project-number" aria-hidden="true">
-									{index}
-								</span>
-								<div class="project-copy">
-									<p class="project-tags">
-										{item.tags?.map((tag) => (
-											<span>
-												<span data-language="en">
-													{tag}
-												</span>
-												<span data-language="pt" hidden>
-													{translateTag(tag, "pt")}
-												</span>
-											</span>
-										))}
-									</p>
-									<h3>
-										{href ? (
-											<a
-												href={href}
-												target="_blank"
-												rel="noopener noreferrer"
-											>
-												{item.title}
-											</a>
-										) : (
-											item.title
-										)}
-									</h3>
-									{item.description && (
-										<p class="project-description">
-											{item.description}
-										</p>
-									)}
-								</div>
-								<footer class="project-meta">
-									{item.status && (
-										<p>
-											<span data-language="en">
-												{item.status}
-											</span>
-											<span data-language="pt" hidden>
-												{translateStatus(
-													item.status,
-													"pt",
-												)}
-											</span>
-										</p>
-									)}
-								</footer>
-							</article>
-						))}
-					</div>
+				) : portfolioItems.length > 0 ? (
+					<ProjectList items={portfolioItems} />
 				) : (
 					<p class="project-state" role="status">
 						{configured ? (
@@ -482,6 +366,12 @@ function translateTag(tag: string, language: "en" | "pt") {
 						)}
 					</p>
 				)}
+
+				<a class="chapter-link view-all-link" href="/work">
+					<span data-language="en">VIEW ALL PROJECTS</span>
+					<span data-language="pt" hidden>VER TODOS OS PROJETOS</span>
+					<ArrowIcon />
+				</a>
 			</div>
 		</section>
 	</main>
@@ -568,72 +458,7 @@ function translateTag(tag: string, language: "en" | "pt") {
 </div>
 
 <script>
-	type Language = "en" | "pt";
+	import { setupLanguageSwitch } from "../lib/language-switch";
 
-	const languageButtons = document.querySelectorAll<HTMLButtonElement>(
-		"[data-language-button]",
-	);
-	const localizedContent =
-		document.querySelectorAll<HTMLElement>("[data-language]");
-	const languageNavigation = document.querySelector<HTMLElement>(
-		"[data-language-nav]",
-	);
-	const siteNavigation =
-		document.querySelector<HTMLElement>("[data-site-nav]");
-	const siteBrand =
-		document.querySelector<HTMLAnchorElement>("[data-site-brand]");
-	const socialNavigation =
-		document.querySelector<HTMLElement>("[data-social-nav]");
-	const portrait =
-		document.querySelector<HTMLImageElement>("[data-portrait]");
-
-	function setLanguage(language: Language) {
-		document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
-		localizedContent.forEach((element) => {
-			element.hidden = element.dataset.language !== language;
-		});
-		languageButtons.forEach((button) => {
-			button.setAttribute(
-				"aria-pressed",
-				String(button.dataset.languageButton === language),
-			);
-		});
-		languageNavigation?.setAttribute(
-			"aria-label",
-			language === "pt" ? "Seleção de idioma" : "Language selection",
-		);
-		siteNavigation?.setAttribute(
-			"aria-label",
-			language === "pt" ? "Navegação principal" : "Primary navigation",
-		);
-		siteBrand?.setAttribute(
-			"aria-label",
-			language === "pt" ? "AC.JR. — página inicial" : "AC.JR. — home",
-		);
-		socialNavigation?.setAttribute(
-			"aria-label",
-			language === "pt" ? "Redes sociais" : "Social links",
-		);
-		if (portrait) {
-			portrait.alt =
-				portrait.dataset[language === "pt" ? "altPt" : "altEn"] ?? "";
-		}
-	}
-
-	languageButtons.forEach((button) => {
-		button.addEventListener("click", () => {
-			const language = button.dataset.languageButton;
-			if (language === "en" || language === "pt") setLanguage(language);
-		});
-	});
-
-	portrait?.addEventListener(
-		"error",
-		() => {
-			portrait.hidden = true;
-		},
-		{ once: true },
-	);
-
-	setLanguage("en");
+	setupLanguageSwitch();
 </script>

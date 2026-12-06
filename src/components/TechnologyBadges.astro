@@ -1,0 +1,54 @@
+---
+import { getTechnologyIcon } from "../lib/technology-icons.ts";
+
+interface Props {
+	technologies: string[];
+}
+
+const { technologies } = Astro.props;
+---
+
+{technologies.length > 0 && (
+	<ul class="project-technologies">
+		{technologies.map((technology) => {
+			const icon = getTechnologyIcon(technology);
+
+			return (
+				<li class="project-technology">
+					{icon && (
+						<img
+							class="project-technology-icon"
+							src={icon}
+							alt=""
+							width="24"
+							height="24"
+							loading="lazy"
+							decoding="async"
+							aria-hidden="true"
+						/>
+					)}
+					<span>{technology}</span>
+				</li>
+			);
+		})}
+	</ul>
+)}
+
+<script>
+	const icons = document.querySelectorAll<HTMLImageElement>(
+		".project-technology-icon",
+	);
+
+	for (const icon of icons) {
+		if (icon.complete) {
+			if (icon.naturalWidth > 0) icon.classList.add("is-loaded");
+			continue;
+		}
+
+		icon.addEventListener(
+			"load",
+			() => icon.classList.add("is-loaded"),
+			{ once: true },
+		);
+	}
+</script>

@@ -168,6 +168,35 @@
     -webkit-mask-image: radial-gradient(ellipse at center, #000 0 50%, transparent 72%);
 }
 
+.hero-trajectory {
+    position: absolute;
+    top: 39%;
+    right: -2%;
+    width: min(67vw, 56rem);
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(217, 34, 29, 0.92) 25%,
+        rgba(238, 233, 222, 0.7) 78%,
+        transparent
+    );
+    opacity: 0.7;
+    transform: rotate(-27deg);
+    transform-origin: right center;
+}
+
+.hero-trajectory::after {
+    position: absolute;
+    top: 50%;
+    right: 12%;
+    width: 0.55rem;
+    aspect-ratio: 1;
+    background: var(--red);
+    content: '';
+    transform: translateY(-50%) rotate(45deg);
+}
+
 .portrait-space {
     position: absolute;
     right: 4%;
@@ -188,6 +217,132 @@
     object-fit: contain;
     object-position: bottom center;
     filter: grayscale(1) contrast(1.2);
+}
+
+@keyframes hero-copy-enter {
+    from {
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-title-enter {
+    from {
+        transform: translateX(-0.85rem) skewX(-5deg);
+    }
+
+    to {
+        transform: translateX(0) skewX(0);
+    }
+}
+
+@keyframes portrait-enter {
+    from {
+        transform: translateY(1.6rem) scale(0.94);
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes impact-enter {
+    from {
+        transform: scale(0.78) rotate(-4deg);
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes screentone-enter {
+    from {
+        transform: scale(1.08) rotate(1.5deg);
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes manga-atmosphere {
+    from {
+        transform: rotate(-0.3deg) scale(1.015);
+    }
+
+    to {
+        transform: rotate(0.3deg) scale(1.035);
+    }
+}
+
+@keyframes manga-finale-drift {
+    from {
+        transform: translate3d(-0.3%, 0, 0) scale(1.02);
+    }
+
+    to {
+        transform: translate3d(0.3%, 0.25%, 0) scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-content {
+        animation: hero-copy-enter 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-title-line {
+        animation: hero-title-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-title-line:nth-of-type(1) {
+        animation-delay: 60ms;
+    }
+
+    .hero-title-line:nth-of-type(2) {
+        animation-delay: 130ms;
+    }
+
+    .hero-title-line:nth-of-type(3) {
+        animation-delay: 200ms;
+    }
+
+    .hero-title-line:nth-of-type(4) {
+        animation-delay: 270ms;
+    }
+
+    .hero-summary {
+        animation: hero-copy-enter 520ms cubic-bezier(0.2, 0.7, 0.2, 1) 280ms both;
+    }
+
+    .hero-link {
+        animation: hero-copy-enter 520ms cubic-bezier(0.2, 0.7, 0.2, 1) 360ms both;
+    }
+
+    .hero-portrait {
+        animation: portrait-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+    }
+
+    .hero-art::before {
+        animation: impact-enter 920ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-art::after {
+        animation: screentone-enter 920ms cubic-bezier(0.2, 0.7, 0.2, 1) 70ms both;
+    }
+
+    .hero-art {
+        transform-origin: 74% 46%;
+        animation: manga-atmosphere 34s ease-in-out 920ms infinite alternate;
+    }
+
+    .final-art {
+        transform-origin: 89% 25%;
+        animation: manga-finale-drift 42s ease-in-out infinite alternate;
+    }
 }
 
 .hero-content {
@@ -327,12 +482,24 @@
 }
 
 .chapter-rail-line {
+    display: flex;
     width: auto;
     min-width: 2rem;
     height: 3px;
     min-height: 3px;
     flex: 1;
+    align-items: center;
     background: var(--ink);
+}
+
+.chapter-rail-line::after {
+    width: 0.55rem;
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    margin-left: auto;
+    background: var(--red);
+    content: '';
+    transform: rotate(45deg);
 }
 
 .chapter-index {
@@ -374,10 +541,12 @@
     color: var(--paper-shadow);
 }
 
+.chapter-heading h1,
 .chapter-heading h2 {
     color: var(--paper);
 }
 
+.chapter-heading h1,
 .chapter-heading h2,
 .final-copy h2 {
     margin: 0;
@@ -434,8 +603,24 @@
 }
 
 .expertise-heading {
-    margin: 0 0 0.8rem;
+    margin: 0;
     color: var(--paper-shadow);
+}
+
+.expertise-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+}
+
+.expertise-art {
+    display: block;
+    width: clamp(3.5rem, 5vw, 4.5rem);
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 
 .expertise-list {
@@ -488,6 +673,29 @@
     color: var(--red);
 }
 
+.view-all-link {
+    margin-top: clamp(1.7rem, 3vw, 2.5rem);
+    color: var(--ink);
+}
+
+.work-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding: 1.5rem clamp(1.25rem, 6.4vw, 7rem) 2rem;
+    background: var(--paper);
+}
+
+.work-page-footer .contact-link {
+    color: var(--red);
+}
+
+.work-page-footer .contact-link:hover {
+    color: var(--ink);
+}
+
 .work-heading {
     align-items: flex-end;
 }
@@ -498,6 +706,20 @@
     color: var(--paper-shadow);
     font: 700 0.65rem/1.4 var(--mono);
     letter-spacing: 0.1em;
+}
+
+.work-heading-marker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.work-heading-art {
+    display: block;
+    width: clamp(3.5rem, 5vw, 4.5rem);
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 
 .project-list {
@@ -517,6 +739,17 @@
     padding: 1.6rem;
     background: var(--paper);
     box-shadow: 0.45rem 0.45rem 0 var(--ink);
+}
+
+.project-entry::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--red);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    content: '';
 }
 
 .project-entry:nth-child(odd) {
@@ -549,7 +782,43 @@
     font-size: 0.58rem;
 }
 
-.project-copy h3 {
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-technology {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.5rem;
+    background: rgba(238, 233, 222, 0.76);
+    color: var(--ink);
+    font: 700 0.6rem/1.2 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.project-technology-icon {
+    visibility: hidden;
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.project-technology-icon.is-loaded {
+    visibility: visible;
+}
+
+.project-title {
     max-width: 24ch;
     margin: 0;
     font-family: var(--display);
@@ -560,12 +829,12 @@
     text-transform: uppercase;
 }
 
-.project-copy h3 a {
+.project-title a {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.12em;
 }
 
-.project-copy h3 a:hover {
+.project-title a:hover {
     text-decoration-line: underline;
 }
 
@@ -752,6 +1021,12 @@
         width: 68vw;
     }
 
+    .hero-trajectory {
+        top: 56%;
+        right: -10%;
+        width: 88vw;
+    }
+
     .hero-index {
         font-size: 0.56rem;
     }
@@ -806,6 +1081,12 @@
         background-size: 8px 8px;
     }
 
+    .hero-trajectory {
+        top: 61%;
+        right: -18%;
+        width: 98vw;
+    }
+
     .hero-index {
         right: 1.25rem;
         left: 1.25rem;
@@ -828,6 +1109,7 @@
         padding-bottom: 1.3rem;
     }
 
+    .chapter-heading h1,
     .chapter-heading h2 {
         font-size: clamp(3.3rem, 13vw, 5.4rem);
     }
@@ -850,13 +1132,36 @@
         box-shadow: 0.25rem 0.25rem 0 var(--ink);
     }
 
+    .project-entry::before {
+        width: 1.1rem;
+        height: 1.1rem;
+    }
+
+    .expertise-art,
+    .work-heading-art {
+        width: 3.25rem;
+    }
+
+    .work-heading-marker {
+        align-self: flex-start;
+    }
+
+    .project-technology {
+        font-size: 0.56rem;
+    }
+
     .project-number {
         align-self: flex-start;
         font-size: 3.25rem;
     }
 
-    .project-copy h3 {
+    .project-title {
         font-size: clamp(1.8rem, 8vw, 3rem);
+    }
+
+    .work-page-footer {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .project-meta {

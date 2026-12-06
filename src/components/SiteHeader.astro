@@ -1,0 +1,49 @@
+---
+export interface Props {
+	isHome?: boolean;
+	active?: "about" | "work" | "contact";
+}
+
+const { isHome = true, active } = Astro.props;
+const homePath = isHome ? "" : "/";
+---
+
+<header class="site-header">
+	<a
+		class="site-brand"
+		href="/"
+		aria-label="AC.JR. — home"
+		data-site-brand
+	>
+		<span>AC.JR.</span>
+	</a>
+
+	<nav class="site-nav" aria-label="Primary navigation" data-site-nav>
+		<a href={`${homePath}#about`} aria-current={active === "about" ? "location" : undefined}>
+			<span data-language="en">ABOUT</span>
+			<span data-language="pt" hidden>SOBRE</span>
+		</a>
+		<a href="/work" aria-current={active === "work" ? "page" : undefined}>
+			<span data-language="en">WORK</span>
+			<span data-language="pt" hidden>TRABALHO</span>
+		</a>
+		<a href={`${homePath}#contact`} aria-current={active === "contact" ? "location" : undefined}>
+			<span data-language="en">CONTACT</span>
+			<span data-language="pt" hidden>CONTATO</span>
+		</a>
+	</nav>
+
+	<nav
+		class="language-switch"
+		data-language-nav
+		aria-label="Language selection"
+	>
+		<button type="button" data-language-button="en" aria-pressed="true">
+			EN
+		</button>
+		<span aria-hidden="true">/</span>
+		<button type="button" data-language-button="pt" aria-pressed="false">
+			PT
+		</button>
+	</nav>
+</header>
