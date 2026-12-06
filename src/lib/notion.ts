@@ -82,6 +82,46 @@ export class NotionService {
         }
     }
 
+    async getAllPages(): Promise<NotionPage[]> {
+        if (!this.isConfigured()) {
+            return [];
+        }
+
+        try {
+            const pages: PageObjectResponse[] = [];
+            let cursor: string | undefined;
+            let hasMore = true;
+
+            while (hasMore) {
+                const response = await notion.dataSources.query({
+                    data_source_id: await this.getDataSourceId(),
+                    page_size: 100,
+                    result_type: 'page',
+                    sorts: [
+                        {
+                            timestamp: 'last_edited_time',
+                            direction: 'descending',
+                        },
+                    ],
+                    ...(cursor ? { start_cursor: cursor } : {}),
+                });
+
+                pages.push(...(response.results as PageObjectResponse[]));
+                hasMore = response.has_more;
+                cursor = response.next_cursor ?? undefined;
+
+                if (hasMore && !cursor) {
+                    throw new Error('Notion returned more pages without a cursor');
+                }
+            }
+
+            return Promise.all(pages.map((page) => this.transformPageWithContent(page)));
+        } catch (error) {
+            console.error('Error fetching all Notion pages:', error);
+            throw error;
+        }
+    }
+
     async getPagesByFilter(filter: any, pageSize = 10): Promise<NotionPage[]> {
         if (!this.isConfigured()) {
             return [];

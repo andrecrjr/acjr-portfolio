@@ -1,0 +1,158 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectList from "../components/ProjectList.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { notionService } from "../lib/notion.ts";
+import type { NotionPage } from "../lib/notion.ts";
+import ArrowIcon from "../components/ArrowIcon.astro";
+import "../styles/tokens.css";
+import "../styles/components/portfolio-card.css";
+
+export const prerender = false;
+
+const cacheAge = 5 * 60;
+const staleAge = 24 * 60 * 60;
+
+Astro.response.headers.set(
+	"Cache-Control",
+	"public, s-maxage=" + cacheAge + ", stale-while-revalidate=" + staleAge,
+);
+Astro.response.headers.set("CDN-Cache-Control", "public, s-maxage=" + cacheAge);
+Astro.response.headers.set("Vary", "Accept-Encoding");
+
+let projects: NotionPage[] = [];
+let error = false;
+
+try {
+	projects = await notionService.getAllPages();
+} catch (fetchError) {
+	console.error("Failed to fetch all portfolio projects:", fetchError);
+	error = true;
+}
+
+const configured = notionService.isConfigured();
+---
+
+<Layout
+	title="All Projects — André Carlos Junior"
+	description="Explore all projects by André Carlos Junior, a frontend engineer building resilient web products, high-performance interfaces, and AI-driven developer tools."
+	author="André Carlos Junior"
+	lang="en"
+	ogImage="/og-image.png"
+>
+	<div class="portfolio-container work-page">
+		<SiteHeader isHome={false} active="work" />
+
+		<main id="main-content">
+			<section
+				id="all-projects"
+				class="chapter chapter-work work-page-section"
+				aria-labelledby="all-projects-heading"
+			>
+				<div class="chapter-rail">
+					<span class="chapter-number">
+						<span data-language="en">WORK ARCHIVE</span>
+						<span data-language="pt" hidden>ARQUIVO DE PROJETOS</span>
+					</span>
+					<span class="chapter-rail-line" aria-hidden="true"></span>
+					<span class="chapter-index">ALL / {projects.length}</span>
+				</div>
+
+				<div class="chapter-content">
+					<header class="work-heading chapter-heading">
+						<div>
+							<p class="chapter-kicker">
+								<span data-language="en">THE COMPLETE INDEX</span>
+								<span data-language="pt" hidden>
+									ÍNDICE COMPLETO
+								</span>
+							</p>
+							<h1 id="all-projects-heading">
+								<span data-language="en">EVERY PROJECT.</span>
+								<span data-language="pt" hidden>
+									TODOS OS PROJETOS.
+								</span>
+							</h1>
+						</div>
+						<div class="work-heading-marker">
+							<img
+								class="work-heading-art"
+								src="/icons/technology/frontend.png"
+								alt=""
+								aria-hidden="true"
+								width="72"
+								height="72"
+								decoding="async"
+							/>
+							<p class="work-count">
+								<span data-language="en">
+									{String(projects.length).padStart(2, "0")} /
+									PROJECTS
+								</span>
+								<span data-language="pt" hidden>
+									{String(projects.length).padStart(2, "0")} /
+									PROJETOS
+								</span>
+							</p>
+						</div>
+					</header>
+
+					{error ? (
+						<p class="project-state" role="status">
+							<span data-language="en">
+								Projects are temporarily unavailable.
+							</span>
+							<span data-language="pt" hidden>
+								Os projetos estão temporariamente indisponíveis.
+							</span>
+						</p>
+					) : projects.length > 0 ? (
+						<ProjectList items={projects} headingLevel="2" />
+					) : (
+						<p class="project-state" role="status">
+							{configured ? (
+								<>
+									<span data-language="en">
+										No projects are published yet.
+									</span>
+									<span data-language="pt" hidden>
+										Nenhum projeto foi publicado ainda.
+									</span>
+								</>
+							) : (
+								<>
+									<span data-language="en">
+										Project feed is not configured yet.
+									</span>
+									<span data-language="pt" hidden>
+										A integração de projetos ainda não está
+										configurada.
+									</span>
+								</>
+							)}
+						</p>
+					)}
+				</div>
+			</section>
+		</main>
+
+		<footer class="work-page-footer">
+			<a class="chapter-link" href="/">
+				<span data-language="en">BACK TO HOME</span>
+				<span data-language="pt" hidden>VOLTAR AO INÍCIO</span>
+				<ArrowIcon direction="left" />
+			</a>
+			<a class="contact-link" href="/#contact">
+				<span data-language="en">LET’S TALK</span>
+				<span data-language="pt" hidden>VAMOS CONVERSAR</span>
+				<ArrowIcon />
+			</a>
+		</footer>
+	</div>
+</Layout>
+
+<script>
+	import { setupLanguageSwitch } from "../lib/language-switch";
+
+	setupLanguageSwitch();
+</script>

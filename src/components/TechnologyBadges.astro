@@ -17,12 +17,14 @@ const { technologies } = Astro.props;
 				<li class="project-technology">
 					{icon && (
 						<img
+							class="project-technology-icon"
 							src={icon}
 							alt=""
 							width="24"
 							height="24"
 							loading="lazy"
 							decoding="async"
+							aria-hidden="true"
 						/>
 					)}
 					<span>{technology}</span>
@@ -31,3 +33,22 @@ const { technologies } = Astro.props;
 		})}
 	</ul>
 )}
+
+<script>
+	const icons = document.querySelectorAll<HTMLImageElement>(
+		".project-technology-icon",
+	);
+
+	for (const icon of icons) {
+		if (icon.complete) {
+			if (icon.naturalWidth > 0) icon.classList.add("is-loaded");
+			continue;
+		}
+
+		icon.addEventListener(
+			"load",
+			() => icon.classList.add("is-loaded"),
+			{ once: true },
+		);
+	}
+</script>

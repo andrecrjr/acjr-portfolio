@@ -1,0 +1,100 @@
+---
+import type { NotionPage } from "../lib/notion.ts";
+import { getTechnologyIcon } from "../lib/technology-icons.ts";
+import TechnologyBadges from "./TechnologyBadges.astro";
+
+export interface Props {
+	items: NotionPage[];
+	headingLevel?: 2 | 3;
+}
+
+const { items, headingLevel = 3 } = Astro.props;
+const ProjectTitle = headingLevel === 2 ? "h2" : "h3";
+const projects = items.map((item, index) => ({
+	item,
+	index: String(index + 1).padStart(2, "0"),
+	href: getProjectUrl(item.url),
+	technologies:
+		item.technologies?.length
+			? item.technologies
+			: (item.tags ?? []).filter((tag) => getTechnologyIcon(tag)),
+}));
+
+function getProjectUrl(value?: string): string | undefined {
+	if (!value) return undefined;
+
+	try {
+		const url = new URL(value);
+		return url.protocol === "http:" || url.protocol === "https:"
+			? url.href
+			: undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+function translateStatus(status: string) {
+	return (
+		{
+			Active: "Em andamento",
+			Finished: "Concluído",
+		}[status] ?? status
+	);
+}
+
+function translateTag(tag: string) {
+	return (
+		{
+			"Open Source": "Código aberto",
+			"Micro Saas": "Micro SaaS",
+			"Landing Page": "Página institucional",
+			Devtool: "Ferramenta para desenvolvedores",
+		}[tag] ?? tag
+	);
+}
+---
+
+<div class="project-list">
+	{projects.map(({ item, index, href, technologies }) => (
+		<article class="project-entry">
+			<span class="project-number" aria-hidden="true">{index}</span>
+			<div class="project-copy">
+				{item.tags?.length ? (
+					<p class="project-tags">
+						{item.tags.map((tag) => (
+							<span>
+								<span data-language="en">{tag}</span>
+								<span data-language="pt" hidden>
+									{translateTag(tag)}
+								</span>
+							</span>
+						))}
+					</p>
+				) : null}
+				<ProjectTitle class="project-title">
+					{href ? (
+						<a href={href} target="_blank" rel="noopener noreferrer">
+							{item.title}
+						</a>
+					) : (
+						item.title
+					)}
+				</ProjectTitle>
+				{item.description && (
+					<p class="project-description">{item.description}</p>
+				)}
+				<TechnologyBadges technologies={technologies} />
+			</div>
+			<footer class="project-meta">
+				{item.status && (
+					<p>
+						<span data-language="en">{item.status}</span>
+						<span data-language="pt" hidden>
+							{translateStatus(item.status)}
+						</span>
+					</p>
+				)}
+			</footer>
+		</article>
+	))}
+</div>
