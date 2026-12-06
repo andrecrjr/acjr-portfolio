@@ -7,7 +7,6 @@ export default defineConfig({
     site: 'https://ac-jr.com',
     adapter: node({
         mode: 'standalone',
-        experimentalStaticHeaders: true,
     }),
     compressHTML: true,
     build: {

@@ -24,6 +24,7 @@ export interface NotionPage {
 export class NotionService {
     private databaseId?: string;
     private dataSourceId?: string;
+    private readonly projectWebsites = new Map<string, string | null>();
 
     constructor(databaseId?: string) {
         this.databaseId = databaseId || notionDatabaseId;
@@ -113,6 +114,42 @@ export class NotionService {
         }
     }
 
+    async getProjectWebsite(pageId: string): Promise<string | undefined> {
+        if (this.projectWebsites.has(pageId)) {
+            return this.projectWebsites.get(pageId) ?? undefined;
+        }
+
+        if (!this.isConfigured()) {
+            return undefined;
+        }
+
+        try {
+            const response = await notion.pages.retrieve({ page_id: pageId });
+            if (!('properties' in response) || !('parent' in response)) {
+                return undefined;
+            }
+
+            const page = response as PageObjectResponse;
+            const parentDatabaseId =
+                page.parent.type === 'database_id' || page.parent.type === 'data_source_id'
+                    ? page.parent.database_id
+                    : undefined;
+
+            if (
+                !parentDatabaseId ||
+                parentDatabaseId.replaceAll('-', '').toLowerCase() !==
+                    this.databaseId?.replaceAll('-', '').toLowerCase()
+            ) {
+                return undefined;
+            }
+
+            return this.transformPage(page).url;
+        } catch (error) {
+            console.error(`Error fetching Notion project (${pageId}):`, error);
+            return undefined;
+        }
+    }
+
     async getPagesByFilter(filter: any, pageSize = 10): Promise<NotionPage[]> {
         if (!this.isConfigured()) {
             return [];
@@ -152,7 +189,7 @@ export class NotionService {
             });
             const description = response.results
                 .map((block) =>
-                    block.type === 'paragraph' && 'paragraph' in block
+                    'type' in block && block.type === 'paragraph' && 'paragraph' in block
                         ? block.paragraph.rich_text
                               .map((part) => part.plain_text)
                               .join('')
@@ -198,7 +235,10 @@ export class NotionService {
         const tagsProperty = Object.entries(properties).find(
             ([name, property]) => property.type === 'multi_select' && !isTechnologyProperty(name),
         )?.[1];
-        const tags = tagsProperty?.multi_select.map((tag) => tag.name) || [];
+        const tags =
+            tagsProperty?.type === 'multi_select'
+                ? tagsProperty.multi_select.map((tag) => tag.name)
+                : [];
         const technologiesProperty = Object.entries(properties).find(
             ([name, property]) => property.type === 'multi_select' && isTechnologyProperty(name),
         )?.[1];
@@ -208,7 +248,8 @@ export class NotionService {
                 : [];
 
         const urlProperty = Object.values(properties).find((property) => property.type === 'url');
-        const url = urlProperty?.url;
+        const url = urlProperty?.type === 'url' ? (urlProperty.url ?? undefined) : undefined;
+        this.projectWebsites.set(page.id, url ?? null);
 
         return {
             id: page.id,
